@@ -1,5 +1,6 @@
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { TitleCasePipe, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BookingsService } from '../../core/services/bookings.service';
@@ -10,7 +11,7 @@ import { Room, Booking } from '../../shared/models/models';
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, TranslateModule],
+  imports: [ReactiveFormsModule, RouterLink, TranslateModule, TitleCasePipe, DatePipe],
   template: `
     <div class="page-header">
       <h1>{{ 'booking.title' | translate }}</h1>

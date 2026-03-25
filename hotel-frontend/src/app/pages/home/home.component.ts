@@ -1,4 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { RoomsService } from '../../core/services/rooms.service';
@@ -7,7 +8,7 @@ import { Room } from '../../shared/models/models';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, TranslateModule],
+  imports: [RouterLink, TranslateModule, SlicePipe],
   template: `
     <!-- HERO -->
     <section class="hero">
@@ -48,7 +49,7 @@ import { Room } from '../../shared/models/models';
           @for (room of featuredRooms(); track room._id) {
             <div class="room-card">
               <div class="room-img">
-                @if (room.images?.length) {
+                @if (room.images.length) {
                   <img [src]="room.images[0]" [alt]="room.name" loading="lazy" />
                 } @else {
                   <div class="img-placeholder">🛏️</div>

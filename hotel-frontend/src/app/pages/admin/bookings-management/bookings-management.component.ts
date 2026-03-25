@@ -37,7 +37,7 @@ import { NgClass, DatePipe } from '@angular/common';
                     <div class="guest-name">{{ b.user?.name || '—' }}</div>
                     <div class="guest-email">{{ b.user?.email || '—' }}</div>
                   </td>
-                  <td>{{ b.room?.name || b.room }}</td>
+                  <td>{{ getRoomName(b) }}</td>
                   <td>
                     <div class="dates">
                       <span>{{ b.checkIn | date:'dd/MM/yy' }}</span>
@@ -110,6 +110,12 @@ export class BookingsManagementComponent implements OnInit {
   replyText = '';
 
   constructor(private bookingsService: BookingsService) {}
+
+  getRoomName(b: Booking): string {
+    if (!b.room) return b.roomId as string || '—';
+    if (typeof b.room === 'string') return b.room;
+    return b.room.name || '—';
+  }
 
   ngOnInit() {
     this.loadBookings();

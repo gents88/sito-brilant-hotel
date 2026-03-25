@@ -23,7 +23,7 @@ let AnalyticsMiddleware = class AnalyticsMiddleware {
             const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
                 req.socket?.remoteAddress ||
                 'unknown';
-            const referer = req.headers['referer'] || req.headers['referrer'] || '';
+            const referer = String(req.headers['referer'] || req.headers['referrer'] || '');
             let source = 'direct';
             if (referer) {
                 if (/google|bing|yahoo|duckduckgo/i.test(referer))

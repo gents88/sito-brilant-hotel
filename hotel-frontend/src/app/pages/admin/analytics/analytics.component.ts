@@ -1,11 +1,12 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 
 @Component({
   selector: 'app-admin-analytics',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, DecimalPipe],
   template: `
     <div class="analytics-page">
       <h2>{{ 'admin.dashboard' | translate }}</h2>

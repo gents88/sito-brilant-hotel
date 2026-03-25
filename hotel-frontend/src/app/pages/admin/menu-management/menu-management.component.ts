@@ -1,14 +1,14 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { TitleCasePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MenuService } from '../../../core/services/menu.service';
 import { MenuItem } from '../../../shared/models/models';
-import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-menu-management',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslateModule],
+  imports: [ReactiveFormsModule, TranslateModule, TitleCasePipe],
   template: `
     <div class="mgmt-page">
       <div class="mgmt-header">

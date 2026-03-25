@@ -1,4 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -8,7 +9,7 @@ import { Room } from '../../shared/models/models';
 @Component({
   selector: 'app-hotel',
   standalone: true,
-  imports: [RouterLink, FormsModule, TranslateModule],
+  imports: [RouterLink, FormsModule, TranslateModule, SlicePipe],
   template: `
     <div class="page-header">
       <h1>{{ 'hotel.title' | translate }}</h1>
@@ -45,7 +46,7 @@ import { Room } from '../../shared/models/models';
           @for (room of filtered(); track room._id) {
             <div class="room-card">
               <div class="room-img">
-                @if (room.images?.length) {
+                @if (room.images.length) {
                   <img [src]="room.images[0]" [alt]="room.name" loading="lazy" />
                 } @else {
                   <div class="img-placeholder">🛏️</div>

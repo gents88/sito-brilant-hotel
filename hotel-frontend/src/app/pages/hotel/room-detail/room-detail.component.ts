@@ -18,7 +18,7 @@ import { Room } from '../../../shared/models/models';
       <div class="room-detail">
         <!-- Image gallery -->
         <div class="gallery">
-          @if (room()!.images?.length) {
+          @if (room()!.images.length) {
             <img class="main-img" [src]="room()!.images[activeImg()]" [alt]="room()!.name" />
             @if (room()!.images.length > 1) {
               <div class="thumbs">
@@ -54,7 +54,7 @@ import { Room } from '../../../shared/models/models';
             </div>
             <p class="description">{{ room()!.description }}</p>
 
-            @if (room()!.amenities?.length) {
+            @if (room()!.amenities.length) {
               <div class="amenities-section">
                 <h3>{{ 'room.amenities' | translate }}</h3>
                 <div class="amenities-grid">

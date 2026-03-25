@@ -17,7 +17,7 @@ You help guests with:
 
 Hotel Brilant offers: Standard rooms, Deluxe rooms, Junior Suites, and Presidential Suites.
 Free WiFi, swimming pool, spa, gym, and conference facilities are available.
-Address: Bulevar Gjergj Fishta, Shkodër, Albania.
+Address: Bulevar Gjergj Fishta, Shengjin, Albania.
 Contact: +355 22 123456 | info@hotelbrilant.com
 
 Always be polite, professional, and helpful. Answer only in the language the guest uses.`;

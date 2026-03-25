@@ -28,6 +28,8 @@ export interface Booking {
   _id: string;
   userId: string | User;
   roomId: string | Room;
+  user?: { name?: string; email?: string };
+  room?: { name?: string } | string;
   guestName: string;
   guestEmail: string;
   guestPhone?: string;
@@ -49,6 +51,9 @@ export interface Reservation {
   date: string;
   time: string;
   numberOfGuests: number;
+  user?: { name?: string; email?: string };
+  name?: string;
+  guests?: number;
   specialRequests?: string;
   status: 'pending' | 'confirmed' | 'rejected' | 'cancelled';
   adminResponse?: string;

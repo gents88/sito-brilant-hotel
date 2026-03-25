@@ -12,7 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
         <div class="footer-brand">
           <h3>🏨 Hotel Brilant</h3>
           <p>{{ 'footer.tagline' | translate }}</p>
-          <p class="address">Bulevar Gjergj Fishta, Shkodër, Albania</p>
+          <p class="address">Bulevar Gjergj Fishta, Shengjin, Albania</p>
         </div>
 
         <div class="footer-links">

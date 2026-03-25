@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { MenuService } from '../../core/services/menu.service';
@@ -64,7 +64,7 @@ import { NgClass } from '@angular/common';
                 <div class="menu-info">
                   <h4>{{ item.name }}</h4>
                   <p>{{ item.description }}</p>
-                  @if (item.allergens?.length) {
+                  @if (item.allergens.length) {
                     <p class="allergens">⚠️ {{ item.allergens.join(', ') }}</p>
                   }
                   <div class="menu-price">€{{ item.price.toFixed(2) }}</div>
