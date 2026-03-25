@@ -1,0 +1,84 @@
+{
+  "lang": "sq",
+  "langName": "Shqip",
+  "nav": { "home": "Kryefaqja", "hotel": "Hoteli", "restaurant": "Restoranti", "booking": "Rezervo", "login": "Hyr", "signup": "Regjistrohu", "admin": "Admin", "logout": "Dil", "myBookings": "Rezervimet e Mia", "language": "Gjuha" },
+  "home": {
+    "heroTitle": "Mirë se vini në Hotel Brilant",
+    "heroSubtitle": "Luks, komoditet dhe traditë në zemër të qytetit",
+    "heroCta": "Rezervo Tani",
+    "heroCtaMenu": "Zbulo Menunë",
+    "welcomeTitle": "Një përvojë e paharrueshme",
+    "welcomeText": "Hotel Brilant bashkon elegancën e mikpritjes tradicionale me komoditetin modern. Pavarësisht nëse jeni në udhëtim pune apo pushimi, ekipi ynë është gati t'ju ofrojë një qëndrim të paharrueshëm.",
+    "featuresTitle": "Shërbimet Tona",
+    "feature1Title": "Dhoma Elegante", "feature1Text": "Dhoma të mobiluara me shije, të pajisura me çdo komoditet.",
+    "feature2Title": "Restorant Gourmet", "feature2Text": "Kuzhinë tradicionale dhe ndërkombëtare me përbërës të freskët.",
+    "feature3Title": "Vendndodhje Qendrore", "feature3Text": "Në zemër të qytetit, pranë atraksioneve kryesore.",
+    "feature4Title": "Wi-Fi Falas", "feature4Text": "Lidhje me shpejtësi të lartë në të gjitha dhomat.",
+    "roomsTitle": "Dhomat Tona", "roomsSubtitle": "Zbuloni tipet e dhomave tona", "roomsCta": "Shiko Të Gjitha Dhomat",
+    "restaurantTitle": "Restoranti Ynë", "restaurantText": "Shijoni shijat autentike të kuzhinës sonë, të përgatitura me pasion.", "restaurantCta": "Zbulo Menunë",
+    "testimonialsTitle": "Çfarë Thonë Mysafirët Tanë",
+    "testimonial1": "Një qëndrim perfekt! Dhoma ishte e mrekullueshme dhe stafi i shkëlqyer.", "testimonial1Author": "Marco R.",
+    "testimonial2": "Restoranti është fantastik. Carbonara më e mirë që kam ngrënë!", "testimonial2Author": "Sophie M.",
+    "testimonial3": "Vendndodhje ideale dhe shërbim i përsosur. Do të kthehemi!", "testimonial3Author": "John S.",
+    "ctaTitle": "Gati për një qëndrim të paharrueshëm?", "ctaText": "Rezervoni tani dhe përfitoni nga tarifat tona speciale.", "ctaButton": "Rezervo Tani"
+  },
+  "hotel": {
+    "title": "Dhomat Tona", "subtitle": "Zbuloni komoditetin dhe elegancën e dhomave tona",
+    "filterAll": "Të gjitha", "filterStandard": "Standard", "filterSuperior": "Superior", "filterDeluxe": "Deluxe", "filterSuite": "Suite", "filterPresidential": "Presidenciale",
+    "perNight": "/ natë", "guests": "mysafirë", "size": "m²", "viewDetails": "Detaje", "bookNow": "Rezervo",
+    "services": "Shërbime", "description": "Përshkrimi", "gallery": "Galeria", "roomDetails": "Detajet e Dhomës",
+    "checkAvailability": "Kontrollo Disponueshmërinë", "available": "E disponueshme", "notAvailable": "Jo e disponueshme", "from": "Nga"
+  },
+  "booking": {
+    "title": "Rezervo Dhomën Tënde", "subtitle": "Përfundo rezervimin në disa hapa të thjeshtë",
+    "checkIn": "Check-in", "checkOut": "Check-out", "guests": "Mysafirë", "selectRoom": "Zgjidh Dhomën",
+    "yourDetails": "Të Dhënat Tuaja", "fullName": "Emri i Plotë", "email": "Email", "phone": "Telefoni",
+    "notes": "Shënime Speciale", "notesPlaceholder": "Kërkesa të veçanta, ora e mbërritjes, etj.",
+    "summary": "Përmbledhja", "room": "Dhoma", "nights": "Netë", "pricePerNight": "Çmimi për Natë", "total": "Totali",
+    "confirm": "Konfirmo Rezervimin", "success": "Rezervimi u Dërgua!", "successText": "Rezervimi juaj u dërgua me sukses. Do të merrni konfirmim së shpejti.",
+    "errorDates": "Zgjidhni data të vlefshme", "errorAvailability": "Dhoma nuk është e disponueshme për datat e zgjedhura",
+    "errorFields": "Plotësoni të gjitha fushat e detyrueshme",
+    "step1": "Data & Dhoma", "step2": "Të Dhënat", "step3": "Konfirmimi", "next": "Vazhdo", "back": "Kthehu",
+    "nightsCount": "natë|netë", "guestsCount": "mysafir|mysafirë"
+  },
+  "restaurant": {
+    "title": "Restoranti Ynë", "subtitle": "Shije autentike, përbërës të freskët, atmosferë unike",
+    "menuTitle": "Menuja",
+    "categories": { "all": "Menuja e Plotë", "antipasti": "Antipasta", "primi": "Pjatat e Para", "secondi": "Pjatat Kryesore", "contorni": "Shoqërime", "dolci": "Ëmbëlsira", "bevande": "Pije", "vini": "Verëra" },
+    "reserveTitle": "Rezervo një Tavolinë", "reserveSubtitle": "Rezervoni tavolinën tuaj për një përvojë kulinare të paharrueshme",
+    "name": "Emri", "email": "Email", "phone": "Telefoni", "date": "Data", "time": "Ora", "guests": "Mysafirë",
+    "message": "Mesazhi", "messagePlaceholder": "Alergjitë, kërkesa speciale, raste...",
+    "submit": "Rezervo Tavolinën", "success": "Rezervimi u Dërgua!", "successText": "Rezervimi juaj në restorant u dërgua. Do t'ju kontaktojmë për konfirmim.",
+    "featured": "Të veçanta", "gallery": "Galeria Jonë", "hours": "Orari",
+    "hoursLunch": "Dreka: 12:00 - 15:00", "hoursDinner": "Darka: 19:00 - 23:00", "hoursClosed": "Mbyllur të Hënave"
+  },
+  "auth": {
+    "loginTitle": "Hyr", "loginSubtitle": "Hyni në llogarinë tuaj Hotel Brilant",
+    "signupTitle": "Regjistrohu", "signupSubtitle": "Krijoni llogarinë tuaj Hotel Brilant",
+    "email": "Email", "password": "Fjalëkalimi", "confirmPassword": "Konfirmo Fjalëkalimin",
+    "name": "Emri i Plotë", "phone": "Telefoni", "login": "Hyr", "signup": "Regjistrohu",
+    "noAccount": "Nuk keni llogari?", "hasAccount": "Keni tashmë llogari?", "forgotPassword": "Keni harruar fjalëkalimin?",
+    "orContinue": "ose vazhdoni me", "errorLogin": "Email ose fjalëkalim i pavlefshëm",
+    "errorSignup": "Regjistrimi dështoi. Provoni përsëri.", "errorPassMatch": "Fjalëkalimet nuk përputhen"
+  },
+  "admin": {
+    "title": "Paneli i Adminit", "welcome": "Mirë se u kthyet, Admin!",
+    "overview": "Përmbledhje", "totalBookings": "Rezervime Totale", "totalRevenue": "Të Ardhura Totale",
+    "pendingBookings": "Në Pritje", "restaurantReservations": "Rezervime Restoranti",
+    "todayCheckIns": "Check-in Sot", "occupancyRate": "Shkalla e Zënies", "recentBookings": "Rezervimet e Fundit",
+    "tabs": { "dashboard": "Paneli", "bookings": "Rezervime Hoteli", "restaurant": "Rezervime Restoranti", "rooms": "Menaxhimi i Dhomave", "menu": "Menaxhimi i Menusë" },
+    "status": { "pending": "Në Pritje", "confirmed": "Konfirmuar", "cancelled": "Anuluar", "completed": "Përfunduar" },
+    "actions": { "confirm": "Konfirmo", "cancel": "Anulo", "respond": "Përgjigju", "edit": "Ndrysho", "delete": "Fshi", "add": "Shto", "save": "Ruaj", "close": "Mbyll", "view": "Shiko" },
+    "booking": { "guest": "Mysafiri", "room": "Dhoma", "dates": "Datat", "amount": "Shuma", "status": "Statusi", "actions": "Veprimet", "notes": "Shënime", "response": "Përgjigja Admin", "responsePlaceholder": "Shkruani një përgjigje për klientin..." },
+    "room": { "addRoom": "Shto Dhomë", "editRoom": "Ndrysho Dhomën", "name": "Emri", "type": "Tipi", "price": "Çmimi/Natë", "capacity": "Kapaciteti", "size": "Madhësia (m²)", "status": "Statusi", "active": "Aktive", "inactive": "Joaktive" },
+    "menuMgmt": { "addItem": "Shto Pjatë", "editItem": "Ndrysho Pjatën", "name": "Emri", "category": "Kategoria", "price": "Çmimi", "description": "Përshkrimi", "available": "E disponueshme" },
+    "charts": { "bookingsOverTime": "Rezervimet në Kohë", "revenueByMonth": "Të Ardhurat Mujore", "roomPopularity": "Dhomat Më të Rezervuara", "bookingStatus": "Statusi i Rezervimeve" }
+  },
+  "footer": {
+    "about": "Rreth Nesh", "aboutText": "Hotel Brilant ofron një përvojë unike mikpritjeje, duke bashkuar elegancën tradicionale me komoditetin modern.",
+    "quickLinks": "Lidhje të Shpejta", "contact": "Na Kontaktoni", "address": "Via Roma 123, 00100 Romë",
+    "phone": "+39 06 1234567", "email": "info@hotelbrilant.com", "social": "Na Ndiqni",
+    "rights": "© 2026 Hotel Brilant. Të gjitha të drejtat e rezervuara.", "privacy": "Politika e Privatësisë", "terms": "Kushtet e Përdorimit"
+  },
+  "common": { "loading": "Duke u ngarkuar...", "error": "Ndodhi një gabim", "retry": "Riprovo", "noResults": "Asnjë rezultat", "search": "Kërko", "filter": "Filtro", "sort": "Rendit", "currency": "€", "close": "Mbyll", "cancel": "Anulo", "save": "Ruaj", "delete": "Fshi", "edit": "Ndrysho", "view": "Shiko", "back": "Kthehu", "next": "Vazhdo", "yes": "Po", "no": "Jo", "required": "Fushë e detyrueshme" }
+}

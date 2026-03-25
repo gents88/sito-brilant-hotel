@@ -1,0 +1,84 @@
+{
+  "lang": "fr",
+  "langName": "Français",
+  "nav": { "home": "Accueil", "hotel": "Hôtel", "restaurant": "Restaurant", "booking": "Réserver", "login": "Connexion", "signup": "Inscription", "admin": "Admin", "logout": "Déconnexion", "myBookings": "Mes Réservations", "language": "Langue" },
+  "home": {
+    "heroTitle": "Bienvenue à l'Hôtel Brilant",
+    "heroSubtitle": "Luxe, confort et tradition au cœur de la ville",
+    "heroCta": "Réserver Maintenant",
+    "heroCtaMenu": "Découvrir le Menu",
+    "welcomeTitle": "Une expérience inoubliable",
+    "welcomeText": "L'Hôtel Brilant allie l'élégance de l'hospitalité traditionnelle au confort moderne. Que vous soyez en voyage d'affaires ou en vacances, notre équipe est prête à rendre votre séjour mémorable.",
+    "featuresTitle": "Nos Services",
+    "feature1Title": "Chambres Élégantes", "feature1Text": "Chambres meublées avec goût, équipées de tout le confort.",
+    "feature2Title": "Restaurant Gastronomique", "feature2Text": "Cuisine traditionnelle et internationale avec des ingrédients frais de première qualité.",
+    "feature3Title": "Emplacement Central", "feature3Text": "Au cœur de la ville, à quelques pas des principales attractions.",
+    "feature4Title": "Wi-Fi Gratuit", "feature4Text": "Connexion haut débit dans toutes les chambres et espaces communs.",
+    "roomsTitle": "Nos Chambres", "roomsSubtitle": "Découvrez nos types de chambres", "roomsCta": "Voir Toutes les Chambres",
+    "restaurantTitle": "Notre Restaurant", "restaurantText": "Savourez les saveurs authentiques de notre cuisine, préparées avec passion.", "restaurantCta": "Découvrir le Menu",
+    "testimonialsTitle": "Ce Que Disent Nos Hôtes",
+    "testimonial1": "Un séjour parfait ! La chambre était magnifique et le personnel exceptionnel.", "testimonial1Author": "Marco R.",
+    "testimonial2": "Le restaurant est fantastique. La meilleure carbonara que j'ai jamais mangée !", "testimonial2Author": "Sophie M.",
+    "testimonial3": "Emplacement idéal et service impeccable. Nous reviendrons !", "testimonial3Author": "John S.",
+    "ctaTitle": "Prêt pour un séjour inoubliable ?", "ctaText": "Réservez maintenant et profitez de nos tarifs spéciaux.", "ctaButton": "Réserver Maintenant"
+  },
+  "hotel": {
+    "title": "Nos Chambres", "subtitle": "Découvrez le confort et l'élégance de nos chambres",
+    "filterAll": "Toutes", "filterStandard": "Standard", "filterSuperior": "Supérieure", "filterDeluxe": "Deluxe", "filterSuite": "Suite", "filterPresidential": "Présidentielle",
+    "perNight": "/ nuit", "guests": "hôtes", "size": "m²", "viewDetails": "Détails", "bookNow": "Réserver",
+    "services": "Services", "description": "Description", "gallery": "Galerie", "roomDetails": "Détails de la Chambre",
+    "checkAvailability": "Vérifier la Disponibilité", "available": "Disponible", "notAvailable": "Non Disponible", "from": "À partir de"
+  },
+  "booking": {
+    "title": "Réservez Votre Chambre", "subtitle": "Complétez votre réservation en quelques étapes",
+    "checkIn": "Arrivée", "checkOut": "Départ", "guests": "Hôtes", "selectRoom": "Sélectionner Chambre",
+    "yourDetails": "Vos Coordonnées", "fullName": "Nom Complet", "email": "Email", "phone": "Téléphone",
+    "notes": "Notes Spéciales", "notesPlaceholder": "Demandes spéciales, heure d'arrivée, etc.",
+    "summary": "Récapitulatif", "room": "Chambre", "nights": "Nuits", "pricePerNight": "Prix par Nuit", "total": "Total",
+    "confirm": "Confirmer la Réservation", "success": "Réservation Envoyée !", "successText": "Votre réservation a été envoyée. Vous recevrez une confirmation bientôt.",
+    "errorDates": "Sélectionnez des dates valides", "errorAvailability": "Chambre non disponible pour les dates sélectionnées",
+    "errorFields": "Veuillez remplir tous les champs obligatoires",
+    "step1": "Dates & Chambre", "step2": "Coordonnées", "step3": "Confirmation", "next": "Suivant", "back": "Retour",
+    "nightsCount": "nuit|nuits", "guestsCount": "hôte|hôtes"
+  },
+  "restaurant": {
+    "title": "Notre Restaurant", "subtitle": "Saveurs authentiques, ingrédients frais, atmosphère unique",
+    "menuTitle": "Le Menu",
+    "categories": { "all": "Menu Complet", "antipasti": "Entrées", "primi": "Premiers Plats", "secondi": "Plats Principaux", "contorni": "Accompagnements", "dolci": "Desserts", "bevande": "Boissons", "vini": "Vins" },
+    "reserveTitle": "Réserver une Table", "reserveSubtitle": "Réservez votre table pour une expérience culinaire inoubliable",
+    "name": "Nom", "email": "Email", "phone": "Téléphone", "date": "Date", "time": "Heure", "guests": "Hôtes",
+    "message": "Message", "messagePlaceholder": "Allergies, demandes spéciales, occasions...",
+    "submit": "Réserver Table", "success": "Réservation Envoyée !", "successText": "Votre réservation a été envoyée. Nous vous contacterons pour confirmer.",
+    "featured": "En vedette", "gallery": "Notre Galerie", "hours": "Horaires",
+    "hoursLunch": "Déjeuner : 12h00 - 15h00", "hoursDinner": "Dîner : 19h00 - 23h00", "hoursClosed": "Fermé le Lundi"
+  },
+  "auth": {
+    "loginTitle": "Connexion", "loginSubtitle": "Accédez à votre compte Hôtel Brilant",
+    "signupTitle": "Inscription", "signupSubtitle": "Créez votre compte Hôtel Brilant",
+    "email": "Email", "password": "Mot de passe", "confirmPassword": "Confirmer le mot de passe",
+    "name": "Nom Complet", "phone": "Téléphone", "login": "Se Connecter", "signup": "S'inscrire",
+    "noAccount": "Pas de compte ?", "hasAccount": "Déjà un compte ?", "forgotPassword": "Mot de passe oublié ?",
+    "orContinue": "ou continuer avec", "errorLogin": "Email ou mot de passe invalide",
+    "errorSignup": "Inscription échouée. Réessayez.", "errorPassMatch": "Les mots de passe ne correspondent pas"
+  },
+  "admin": {
+    "title": "Tableau de Bord Admin", "welcome": "Bienvenue, Admin !",
+    "overview": "Aperçu", "totalBookings": "Réservations Totales", "totalRevenue": "Revenus Totaux",
+    "pendingBookings": "En Attente", "restaurantReservations": "Réservations Restaurant",
+    "todayCheckIns": "Arrivées Aujourd'hui", "occupancyRate": "Taux d'Occupation", "recentBookings": "Réservations Récentes",
+    "tabs": { "dashboard": "Tableau de Bord", "bookings": "Réservations Hôtel", "restaurant": "Réservations Restaurant", "rooms": "Gestion Chambres", "menu": "Gestion Menu" },
+    "status": { "pending": "En Attente", "confirmed": "Confirmée", "cancelled": "Annulée", "completed": "Terminée" },
+    "actions": { "confirm": "Confirmer", "cancel": "Annuler", "respond": "Répondre", "edit": "Modifier", "delete": "Supprimer", "add": "Ajouter", "save": "Enregistrer", "close": "Fermer", "view": "Voir" },
+    "booking": { "guest": "Hôte", "room": "Chambre", "dates": "Dates", "amount": "Montant", "status": "Statut", "actions": "Actions", "notes": "Notes", "response": "Réponse Admin", "responsePlaceholder": "Écrire une réponse au client..." },
+    "room": { "addRoom": "Ajouter Chambre", "editRoom": "Modifier Chambre", "name": "Nom", "type": "Type", "price": "Prix/Nuit", "capacity": "Capacité", "size": "Taille (m²)", "status": "Statut", "active": "Active", "inactive": "Inactive" },
+    "menuMgmt": { "addItem": "Ajouter Plat", "editItem": "Modifier Plat", "name": "Nom", "category": "Catégorie", "price": "Prix", "description": "Description", "available": "Disponible" },
+    "charts": { "bookingsOverTime": "Réservations dans le Temps", "revenueByMonth": "Revenus par Mois", "roomPopularity": "Chambres les Plus Réservées", "bookingStatus": "Statut des Réservations" }
+  },
+  "footer": {
+    "about": "À Propos", "aboutText": "L'Hôtel Brilant offre une expérience d'hospitalité unique, alliant élégance traditionnelle et confort moderne.",
+    "quickLinks": "Liens Rapides", "contact": "Contactez-nous", "address": "Via Roma 123, 00100 Rome",
+    "phone": "+39 06 1234567", "email": "info@hotelbrilant.com", "social": "Suivez-nous",
+    "rights": "© 2026 Hôtel Brilant. Tous droits réservés.", "privacy": "Politique de Confidentialité", "terms": "Conditions Générales"
+  },
+  "common": { "loading": "Chargement...", "error": "Une erreur est survenue", "retry": "Réessayer", "noResults": "Aucun résultat", "search": "Rechercher", "filter": "Filtrer", "sort": "Trier", "currency": "€", "close": "Fermer", "cancel": "Annuler", "save": "Enregistrer", "delete": "Supprimer", "edit": "Modifier", "view": "Voir", "back": "Retour", "next": "Suivant", "yes": "Oui", "no": "Non", "required": "Champ obligatoire" }
+}
