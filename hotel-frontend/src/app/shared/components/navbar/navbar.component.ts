@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, HostListener, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { NgClass } from '@angular/common';
@@ -9,200 +9,128 @@ import { NgClass } from '@angular/common';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, TranslateModule, NgClass],
   template: `
-    <nav class="navbar">
+    <nav class="navbar" [ngClass]="{ scrolled: scrolled(), solid: !isHome() }">
       <div class="nav-container">
-        <a routerLink="/" class="nav-brand">
-          <span class="brand-icon">🏨</span>
-          <span class="brand-name">Hotel Brilant</span>
+        <a routerLink="/" class="nav-logo">
+          <i class="fas fa-gem"></i>
+          <span>Hotel Brilant</span>
         </a>
 
-        <button class="nav-toggle" (click)="menuOpen = !menuOpen" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-
-        <ul class="nav-links" [ngClass]="{ open: menuOpen }">
-          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="menuOpen = false">{{ 'nav.home' | translate }}</a></li>
-          <li><a routerLink="/hotel" routerLinkActive="active" (click)="menuOpen = false">{{ 'nav.hotel' | translate }}</a></li>
-          <li><a routerLink="/ristorante" routerLinkActive="active" (click)="menuOpen = false">{{ 'nav.restaurant' | translate }}</a></li>
-          <li><a routerLink="/prenota" routerLinkActive="active" (click)="menuOpen = false">{{ 'nav.book' | translate }}</a></li>
-          @if (auth.isAdmin()) {
-            <li><a routerLink="/admin" routerLinkActive="active" (click)="menuOpen = false">{{ 'nav.admin' | translate }}</a></li>
-          }
-        </ul>
-
-        <div class="nav-actions">
-          <div class="lang-switcher">
-            @for (lang of langs; track lang.code) {
-              <button
-                class="lang-btn"
-                [ngClass]="{ active: currentLang === lang.code }"
-                (click)="switchLang(lang.code)"
-              >{{ lang.label }}</button>
-            }
-          </div>
+        <ul class="nav-links" [ngClass]="{ open: menuOpen() }">
+          <li>
+            <a routerLink="/" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }"
+               (click)="close()">{{ 'nav.home' | translate }}</a>
+          </li>
+          <li>
+            <a routerLink="/hotel" routerLinkActive="active"
+               (click)="close()">{{ 'nav.hotel' | translate }}</a>
+          </li>
+          <li>
+            <a routerLink="/ristorante" routerLinkActive="active"
+               (click)="close()">{{ 'nav.restaurant' | translate }}</a>
+          </li>
+          <li>
+            <a routerLink="/prenota" routerLinkActive="active"
+               class="nav-cta btn btn-accent btn-sm"
+               (click)="close()">{{ 'nav.book' | translate }}</a>
+          </li>
 
           @if (auth.isAuthenticated()) {
-            <span class="user-name">{{ auth.currentUser()?.name }}</span>
-            <button class="btn-logout" (click)="auth.logout()">{{ 'nav.logout' | translate }}</button>
+            <li class="user-dropdown">
+              <button class="user-dropdown-btn" (click)="userOpen.set(!userOpen())">
+                <i class="fas fa-user-circle"></i>
+                <span>{{ auth.currentUser()?.name }}</span>
+                <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+              </button>
+              <div class="user-dropdown-content" [ngClass]="{ show: userOpen() }">
+                <a routerLink="/prenotazioni" (click)="close(); userOpen.set(false)">
+                  <i class="fas fa-calendar-check"></i>
+                  {{ 'nav.myBookings' | translate }}
+                </a>
+                @if (auth.isAdmin()) {
+                  <a routerLink="/admin" (click)="close(); userOpen.set(false)">
+                    <i class="fas fa-cog"></i>
+                    {{ 'nav.admin' | translate }}
+                  </a>
+                }
+                <hr>
+                <a href="#" (click)="$event.preventDefault(); auth.logout(); close()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  {{ 'nav.logout' | translate }}
+                </a>
+              </div>
+            </li>
           } @else {
-            <a routerLink="/login" class="btn-login">{{ 'nav.login' | translate }}</a>
+            <li>
+              <a routerLink="/login" routerLinkActive="active"
+                 (click)="close()">{{ 'nav.login' | translate }}</a>
+            </li>
           }
-        </div>
+
+          <li class="lang-dropdown">
+            <button class="lang-dropdown-btn" (click)="langOpen.set(!langOpen())">
+              <i class="fas fa-globe"></i>
+              <span>{{ currentLang.toUpperCase() }}</span>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+            </button>
+            <div class="lang-dropdown-content" [ngClass]="{ show: langOpen() }">
+              @for (lang of langs; track lang.code) {
+                <a href="#"
+                   [ngClass]="{ active: currentLang === lang.code }"
+                   (click)="$event.preventDefault(); switchLang(lang.code); langOpen.set(false)">
+                  {{ lang.label }}
+                </a>
+              }
+            </div>
+          </li>
+        </ul>
+
+        <button class="nav-toggle" [ngClass]="{ active: menuOpen() }"
+                (click)="menuOpen.set(!menuOpen())" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
+
+    @if (menuOpen()) {
+      <div style="position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.4)"
+           (click)="close()"></div>
+    }
   `,
-  styles: [`
-    .navbar {
-      background: rgba(15, 20, 30, 0.97);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    }
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      height: 70px;
-      gap: 2rem;
-    }
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: #d4af37;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0.25rem;
-      flex: 1;
-    }
-    .nav-links a {
-      display: block;
-      padding: 0.5rem 0.9rem;
-      color: #ccc;
-      text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.03em;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: #d4af37;
-      background: rgba(212, 175, 55, 0.08);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-left: auto;
-    }
-    .lang-switcher {
-      display: flex;
-      gap: 4px;
-    }
-    .lang-btn {
-      padding: 3px 8px;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 3px;
-      color: #aaa;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-btn.active, .lang-btn:hover {
-      border-color: #d4af37;
-      color: #d4af37;
-    }
-    .user-name {
-      color: #d4af37;
-      font-size: 0.85rem;
-    }
-    .btn-login {
-      padding: 0.4rem 1.2rem;
-      background: #d4af37;
-      color: #0f141e;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .btn-login:hover { background: #c9a227; }
-    .btn-logout {
-      padding: 0.4rem 1rem;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #ccc;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-logout:hover { border-color: #e74c3c; color: #e74c3c; }
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: #d4af37;
-      border-radius: 2px;
-    }
-    @media (max-width: 768px) {
-      .nav-toggle { display: flex; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: rgba(15,20,30,0.98);
-        flex-direction: column;
-        padding: 1rem;
-        border-bottom: 1px solid rgba(212,175,55,0.2);
-      }
-      .nav-links.open { display: flex; }
-      .nav-actions { gap: 0.5rem; }
-      .lang-switcher { display: none; }
-    }
-  `],
 })
 export class NavbarComponent {
-  auth = inject(AuthService);
+  auth      = inject(AuthService);
+  router    = inject(Router);
   translate = inject(TranslateService);
-  menuOpen = false;
+
+  scrolled = signal(false);
+  menuOpen = signal(false);
+  userOpen = signal(false);
+  langOpen = signal(false);
 
   langs = [
-    { code: 'it', label: 'IT' },
-    { code: 'en', label: 'EN' },
-    { code: 'es', label: 'ES' },
-    { code: 'fr', label: 'FR' },
-    { code: 'sq', label: 'SQ' },
+    { code: 'it', label: 'Italiano'  },
+    { code: 'en', label: 'English'   },
+    { code: 'es', label: 'Español'   },
+    { code: 'fr', label: 'Français'  },
+    { code: 'sq', label: 'Shqip'     },
   ];
 
-  get currentLang() {
-    return this.translate.currentLang || 'it';
+  get currentLang() { return this.translate.currentLang || 'it'; }
+  isHome() { return this.router.url === '/'; }
+
+  @HostListener('window:scroll')
+  onScroll() { this.scrolled.set(window.scrollY > 50); }
+
+  @HostListener('document:click', ['$event'])
+  onDocClick(e: Event) {
+    const t = e.target as HTMLElement;
+    if (!t.closest('.user-dropdown')) this.userOpen.set(false);
+    if (!t.closest('.lang-dropdown'))  this.langOpen.set(false);
   }
+
+  close() { this.menuOpen.set(false); }
 
   switchLang(lang: string) {
     this.translate.use(lang);

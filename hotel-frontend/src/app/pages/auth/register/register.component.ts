@@ -11,116 +11,94 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <div class="auth-page">
       <div class="auth-card">
-        <div class="auth-brand">🏨 Hotel Brilant</div>
-        <h1>{{ 'auth.register_title' | translate }}</h1>
-        <p class="auth-sub">{{ 'auth.register_sub' | translate }}</p>
-
+        <div class="text-center" style="margin-bottom:1.5rem;">
+          <i class="fas fa-gem" style="font-size:2rem;color:var(--accent);margin-bottom:0.5rem;display:block;"></i>
+          <h2>{{ 'auth.signupTitle' | translate }}</h2>
+          <p class="auth-subtitle">{{ 'auth.signupSubtitle' | translate }}</p>
+        </div>
         <form [formGroup]="form" (ngSubmit)="submit()">
           <div class="form-group">
-            <label>{{ 'form.name' | translate }}</label>
-            <input formControlName="name" type="text" [placeholder]="'form.name_ph' | translate" autocomplete="name" />
-            @if (form.get('name')?.invalid && form.get('name')?.touched) {
-              <span class="error">{{ 'form.required' | translate }}</span>
+            <label class="form-label">{{ 'auth.name' | translate }} *</label>
+            <input formControlName="name" type="text" class="form-control"
+                   [class.error]="form.get('name')!.invalid && form.get('name')!.touched">
+            @if (form.get('name')!.invalid && form.get('name')!.touched) {
+              <span class="form-error">{{ 'form.required' | translate }}</span>
             }
           </div>
           <div class="form-group">
-            <label>{{ 'form.email' | translate }}</label>
-            <input formControlName="email" type="email" [placeholder]="'form.email_ph' | translate" autocomplete="email" />
+            <label class="form-label">{{ 'auth.email' | translate }} *</label>
+            <input formControlName="email" type="email" class="form-control"
+                   [class.error]="form.get('email')!.invalid && form.get('email')!.touched"
+                   autocomplete="email">
           </div>
           <div class="form-group">
-            <label>{{ 'form.password' | translate }}</label>
-            <input formControlName="password" type="password" [placeholder]="'form.password_ph' | translate" autocomplete="new-password" />
-            @if (form.get('password')?.errors?.['minlength'] && form.get('password')?.touched) {
-              <span class="error">{{ 'form.password_min' | translate }}</span>
-            }
+            <label class="form-label">{{ 'auth.phone' | translate }}</label>
+            <input formControlName="phone" type="tel" class="form-control">
           </div>
-          <div class="form-group">
-            <label>{{ 'form.confirm_password' | translate }}</label>
-            <input formControlName="confirmPassword" type="password" [placeholder]="'form.confirm_ph' | translate" autocomplete="new-password" />
-            @if (form.errors?.['mismatch'] && form.get('confirmPassword')?.touched) {
-              <span class="error">{{ 'form.password_mismatch' | translate }}</span>
-            }
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">{{ 'auth.password' | translate }} *</label>
+              <input formControlName="password" type="password" class="form-control"
+                     autocomplete="new-password">
+              @if (form.get('password')?.errors?.['minlength'] && form.get('password')!.touched) {
+                <span class="form-error">{{ 'form.passwordMin' | translate }}</span>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ 'auth.confirmPassword' | translate }} *</label>
+              <input formControlName="confirmPassword" type="password" class="form-control"
+                     autocomplete="new-password">
+              @if (form.errors?.['mismatch'] && form.get('confirmPassword')!.touched) {
+                <span class="form-error">{{ 'auth.errorPassMatch' | translate }}</span>
+              }
+            </div>
           </div>
-
           @if (error()) {
-            <div class="error-msg">⚠️ {{ error() }}</div>
+            <div style="color:var(--danger);font-size:0.875rem;margin-bottom:1rem;">
+              <i class="fas fa-exclamation-triangle"></i> {{ error() }}
+            </div>
           }
-
-          <button type="submit" class="btn-submit" [disabled]="form.invalid || loading()">
-            @if (loading()) { ⏳ } @else { ✨ }
-            {{ 'auth.register_btn' | translate }}
+          <button type="submit" class="btn btn-primary btn-lg btn-block" [disabled]="form.invalid || loading()">
+            @if (loading()) {
+              <i class="fas fa-spinner fa-spin"></i>
+            } @else {
+              <i class="fas fa-user-plus"></i>
+            }
+            {{ 'auth.signup' | translate }}
           </button>
         </form>
-
-        <p class="auth-footer">
-          {{ 'auth.have_account' | translate }}
-          <a routerLink="/login">{{ 'auth.login_link' | translate }}</a>
-        </p>
+        <div class="auth-footer">
+          <p>{{ 'auth.hasAccount' | translate }}
+            <a routerLink="/login">{{ 'auth.login' | translate }}</a>
+          </p>
+        </div>
       </div>
     </div>
   `,
-  styles: [`
-    .auth-page {
-      min-height: calc(100vh - 140px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0f141e, #1a2035);
-      padding: 2rem;
-    }
-    .auth-card {
-      background: #131825;
-      border: 1px solid rgba(212,175,55,0.2);
-      border-radius: 16px;
-      padding: 3rem;
-      width: 100%;
-      max-width: 440px;
-    }
-    .auth-brand { color: #d4af37; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
-    h1 { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.8rem; margin: 0 0 0.5rem; text-align: center; }
-    .auth-sub { color: #888; text-align: center; font-size: 0.9rem; margin-bottom: 2rem; }
-    form { display: flex; flex-direction: column; gap: 1.25rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-group label { color: #aaa; font-size: 0.85rem; }
-    .form-group input {
-      background: #0f141e;
-      border: 1px solid rgba(212,175,55,0.15);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      color: #e0e0e0;
-      font-size: 0.9rem;
-      transition: border-color 0.2s;
-    }
-    .form-group input:focus { outline: none; border-color: rgba(212,175,55,0.5); }
-    .error { color: #e74c3c; font-size: 0.75rem; }
-    .error-msg { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); color: #e74c3c; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.875rem; }
-    .btn-submit { padding: 0.9rem; background: #d4af37; color: #0f141e; border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
-    .btn-submit:hover:not(:disabled) { background: #c9a227; }
-    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .auth-footer { text-align: center; color: #888; font-size: 0.875rem; margin-top: 1.5rem; }
-    .auth-footer a { color: #d4af37; text-decoration: none; }
-  `],
 })
 export class RegisterComponent {
-  private auth = inject(AuthService);
+  private auth   = inject(AuthService);
   private router = inject(Router);
-  private fb = inject(FormBuilder);
+  private fb     = inject(FormBuilder);
 
   loading = signal(false);
-  error = signal('');
+  error   = signal('');
 
   form = this.fb.group(
     {
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      name:            ['', Validators.required],
+      email:           ['', [Validators.required, Validators.email]],
+      phone:           [''],
+      password:        ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', Validators.required],
     },
-    { validators: (g: AbstractControl) => {
-      const p = g.get('password')?.value;
-      const c = g.get('confirmPassword')?.value;
-      return p === c ? null : { mismatch: true };
-    }},
+    {
+      validators: (g: AbstractControl) => {
+        const p = g.get('password')?.value;
+        const c = g.get('confirmPassword')?.value;
+        return p === c ? null : { mismatch: true };
+      },
+    },
   );
 
   submit() {

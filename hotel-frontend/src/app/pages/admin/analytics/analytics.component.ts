@@ -1,186 +1,186 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { Component, OnInit, signal, inject, AfterViewInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { AnalyticsService } from '../../../core/services/analytics.service';
+import { BookingsService } from '../../../core/services/bookings.service';
+import { RestaurantService } from '../../../core/services/restaurant.service';
+import { RoomsService } from '../../../core/services/rooms.service';
+import { Booking, Reservation, Room } from '../../../shared/models/models';
+
+declare const Chart: any;
 
 @Component({
   selector: 'app-admin-analytics',
   standalone: true,
-  imports: [TranslateModule, DecimalPipe],
+  imports: [TranslateModule, DatePipe],
   template: `
-    <div class="analytics-page">
-      <h2>{{ 'admin.dashboard' | translate }}</h2>
+    <h2 style="margin-bottom:1.5rem;">{{ 'admin.overview' | translate }}</h2>
 
-      @if (loading()) {
-        <div class="loading">⏳ {{ 'admin.loading' | translate }}</div>
-      } @else {
-        <!-- KPI Cards -->
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-icon">👁️</div>
-            <div class="kpi-value">{{ data()?.totalVisits || 0 }}</div>
-            <div class="kpi-label">{{ 'admin.analytics.total_visits' | translate }}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon">📋</div>
-            <div class="kpi-value">{{ totalBookings() }}</div>
-            <div class="kpi-label">{{ 'admin.analytics.total_bookings' | translate }}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon">✅</div>
-            <div class="kpi-value">{{ data()?.bookingStats?.['confirmed'] || 0 }}</div>
-            <div class="kpi-label">{{ 'admin.analytics.confirmed' | translate }}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon">⏳</div>
-            <div class="kpi-value">{{ data()?.bookingStats?.['pending'] || 0 }}</div>
-            <div class="kpi-label">{{ 'admin.analytics.pending' | translate }}</div>
-          </div>
+    @if (loading()) {
+      <div class="text-center" style="padding:3rem;">
+        <div class="loading-spinner" style="margin:0 auto;border-top-color:var(--primary)"></div>
+      </div>
+    } @else {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info"><h4>{{ totalBookings() }}</h4><p>{{ 'admin.totalBookings' | translate }}</p></div>
         </div>
-
-        <!-- Traffic Sources -->
-        <div class="section-grid">
-          <div class="card">
-            <h3>{{ 'admin.analytics.traffic_sources' | translate }}</h3>
-            <div class="sources-list">
-              @for (src of trafficSources(); track src.label) {
-                <div class="source-row">
-                  <span class="source-label">{{ src.icon }} {{ src.label }}</span>
-                  <div class="progress-bar">
-                    <div class="progress-fill" [style.width.%]="src.pct"></div>
-                  </div>
-                  <span class="source-count">{{ src.count }}</span>
-                </div>
-              }
-            </div>
-          </div>
-
-          <!-- Revenue by Month -->
-          <div class="card">
-            <h3>{{ 'admin.analytics.revenue' | translate }}</h3>
-            <div class="revenue-list">
-              @for (m of data()?.revenueByMonth; track m._id) {
-                <div class="revenue-row">
-                  <span>{{ m._id }}</span>
-                  <div class="bar-container">
-                    <div class="revenue-bar" [style.width.%]="getRevenuePct(m.revenue)"></div>
-                  </div>
-                  <span class="rev-value">€{{ m.revenue | number:'1.0-0' }}</span>
-                </div>
-              }
-              @if (!data()?.revenueByMonth?.length) {
-                <p class="empty">{{ 'admin.no_data' | translate }}</p>
-              }
-            </div>
-          </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-euro-sign"></i></div>
+          <div class="stat-info"><h4>&euro;{{ totalRevenue() }}</h4><p>{{ 'admin.totalRevenue' | translate }}</p></div>
         </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><h4>{{ pendingBookings() }}</h4><p>{{ 'admin.pendingBookings' | translate }}</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-utensils"></i></div>
+          <div class="stat-info"><h4>{{ pendingReservations() }}</h4><p>{{ 'admin.restaurantReservations' | translate }}</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-sign-in-alt"></i></div>
+          <div class="stat-info"><h4>{{ todayCheckins() }}</h4><p>{{ 'admin.todayCheckIns' | translate }}</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fas fa-door-open"></i></div>
+          <div class="stat-info"><h4>{{ totalRooms() }}</h4><p>{{ 'admin.tabs.rooms' | translate }}</p></div>
+        </div>
+      </div>
 
-        <!-- Top Rooms -->
-        @if (topRooms().length) {
-          <div class="card">
-            <h3>{{ 'admin.analytics.top_rooms' | translate }}</h3>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>{{ 'admin.room.name' | translate }}</th>
-                  <th>{{ 'admin.analytics.bookings' | translate }}</th>
-                  <th>{{ 'admin.analytics.revenue' | translate }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (r of topRooms(); track r._id) {
-                  <tr>
-                    <td>{{ r.room?.name }}</td>
-                    <td>{{ r.count }}</td>
-                    <td>€{{ r.revenue | number:'1.0-0' }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
-      }
-    </div>
-  `,
-  styles: [`
-    .analytics-page h2 { color: #d4af37; font-family: 'Playfair Display', serif; margin: 0 0 2rem; }
-    .loading { color: #888; padding: 3rem; text-align: center; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
-    .kpi-card {
-      background: #131825;
-      border: 1px solid rgba(212,175,55,0.12);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-container">
+          <h3>{{ 'admin.charts.bookingStatus' | translate }}</h3>
+          <div style="height:280px;"><canvas id="chart-status"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <h3>{{ 'admin.charts.roomPopularity' | translate }}</h3>
+          <div style="height:280px;"><canvas id="chart-rooms"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Recent bookings table -->
+      <div class="admin-table-wrapper">
+        <div class="admin-table-header">
+          <h3>{{ 'admin.recentBookings' | translate }}</h3>
+        </div>
+        <table class="admin-table">
+          <thead><tr>
+            <th>{{ 'admin.booking.guest' | translate }}</th>
+            <th>{{ 'admin.booking.room' | translate }}</th>
+            <th>{{ 'admin.booking.dates' | translate }}</th>
+            <th>{{ 'admin.booking.amount' | translate }}</th>
+            <th>{{ 'admin.booking.status' | translate }}</th>
+          </tr></thead>
+          <tbody>
+            @for (b of recentBookings(); track b._id) {
+              <tr>
+                <td>
+                  <strong>{{ b.guestName }}</strong><br>
+                  <span style="font-size:0.8rem;color:var(--text-secondary)">{{ b.guestEmail }}</span>
+                </td>
+                <td>{{ getRoomName(b) }}</td>
+                <td>{{ b.checkIn | date:'dd/MM/yy' }} → {{ b.checkOut | date:'dd/MM/yy' }}</td>
+                <td><strong>&euro;{{ b.totalPrice }}</strong></td>
+                <td><span class="badge" [class]="'badge-' + b.status">{{ b.status }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     }
-    .kpi-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    .kpi-value { color: #d4af37; font-size: 2.2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
-    .kpi-label { color: #888; font-size: 0.8rem; margin-top: 0.25rem; }
-    .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
-    .card { background: #131825; border: 1px solid rgba(212,175,55,0.1); border-radius: 12px; padding: 1.5rem; }
-    .card h3 { color: #e0e0e0; margin: 0 0 1.25rem; font-size: 0.95rem; }
-    .sources-list { display: flex; flex-direction: column; gap: 1rem; }
-    .source-row { display: flex; align-items: center; gap: 0.75rem; }
-    .source-label { color: #aaa; font-size: 0.85rem; width: 80px; flex-shrink: 0; }
-    .progress-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #d4af37, #c9a227); border-radius: 4px; transition: width 0.5s; }
-    .source-count { color: #d4af37; font-size: 0.85rem; font-weight: 600; width: 30px; text-align: right; }
-    .revenue-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .revenue-row { display: flex; align-items: center; gap: 0.75rem; }
-    .revenue-row > span:first-child { color: #888; font-size: 0.8rem; width: 65px; flex-shrink: 0; }
-    .bar-container { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
-    .revenue-bar { height: 100%; background: rgba(212,175,55,0.6); border-radius: 4px; }
-    .rev-value { color: #d4af37; font-size: 0.8rem; font-weight: 600; width: 70px; text-align: right; }
-    .empty { color: #666; font-size: 0.875rem; }
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th { color: #888; font-size: 0.8rem; text-align: left; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .data-table td { color: #e0e0e0; font-size: 0.875rem; padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
-    @media (max-width: 768px) { .section-grid { grid-template-columns: 1fr; } }
-  `],
+  `,
 })
-export class AdminAnalyticsComponent implements OnInit {
-  loading = signal(true);
-  data = signal<any>(null);
-  topRooms = signal<any[]>([]);
-  totalBookings = signal(0);
-  trafficSources = signal<any[]>([]);
+export class AdminAnalyticsComponent implements OnInit, AfterViewInit {
+  private bookingsService    = inject(BookingsService);
+  private restaurantService  = inject(RestaurantService);
+  private roomsService       = inject(RoomsService);
 
-  constructor(private analyticsService: AnalyticsService) {}
+  loading              = signal(true);
+  bookings             = signal<Booking[]>([]);
+  reservations         = signal<Reservation[]>([]);
+  rooms                = signal<Room[]>([]);
+
+  totalBookings     = signal(0);
+  totalRevenue      = signal(0);
+  pendingBookings   = signal(0);
+  pendingReservations = signal(0);
+  todayCheckins     = signal(0);
+  totalRooms        = signal(0);
+  recentBookings    = signal<Booking[]>([]);
 
   ngOnInit() {
     Promise.all([
-      this.analyticsService.getDashboard().toPromise(),
-      this.analyticsService.getTopRooms().toPromise(),
-    ])
-      .then(([dash, rooms]) => {
-        this.data.set(dash);
-        this.topRooms.set(rooms || []);
+      this.bookingsService.getAll().toPromise(),
+      this.restaurantService.getAll().toPromise(),
+      this.roomsService.getAll().toPromise(),
+    ]).then(([b, r, rooms]: any) => {
+      const bList: Booking[]     = Array.isArray(b) ? b : (b?.data ?? []);
+      const rList: Reservation[] = Array.isArray(r) ? r : (r?.data ?? []);
+      const rmList: Room[]       = Array.isArray(rooms) ? rooms : (rooms?.data ?? []);
+      const today = new Date().toISOString().split('T')[0];
 
-        // Compute total bookings
-        const stats = dash?.bookingStats || {};
-        this.totalBookings.set(Object.values(stats).reduce((a: any, b: any) => a + b, 0) as number);
+      this.bookings.set(bList);
+      this.reservations.set(rList);
+      this.rooms.set(rmList);
+      this.totalBookings.set(bList.length);
+      this.totalRevenue.set(bList.filter(x=>x.status!=='cancelled').reduce((s,x)=>s+(x.totalPrice||0),0));
+      this.pendingBookings.set(bList.filter(x=>x.status==='pending').length);
+      this.pendingReservations.set(rList.filter(x=>x.status==='pending').length);
+      this.todayCheckins.set(bList.filter(x=>x.checkIn===today && x.status==='confirmed').length);
+      this.totalRooms.set(rmList.length);
+      this.recentBookings.set(bList.slice(0, 5));
+      this.loading.set(false);
 
-        // Traffic sources with percentages
-        const sources = dash?.visitsBySource || {};
-        const total = Object.values(sources).reduce((a: any, b: any) => a + b, 0) as number;
-        const icons: Record<string, string> = { direct: '🔗', search: '🔍', social: '📱', referral: '↗️' };
-        this.trafficSources.set(
-          Object.entries(sources).map(([label, count]: any) => ({
-            label,
-            icon: icons[label] || '🌐',
-            count,
-            pct: total ? Math.round((count / total) * 100) : 0,
-          })),
-        );
-
-        this.loading.set(false);
-      })
-      .catch(() => this.loading.set(false));
+      setTimeout(() => this.renderCharts(bList, rmList), 100);
+    }).catch(() => this.loading.set(false));
   }
 
-  getRevenuePct(value: number): number {
-    const months = this.data()?.revenueByMonth || [];
-    const max = Math.max(...months.map((m: any) => m.revenue), 1);
-    return Math.round((value / max) * 100);
+  ngAfterViewInit() {}
+
+  getRoomName(b: Booking): string {
+    if (typeof b.roomId === 'object' && b.roomId !== null) return (b.roomId as any).name ?? '';
+    if (b.room) return typeof b.room === 'string' ? b.room : (b.room as any).name ?? '';
+    return '';
+  }
+
+  private renderCharts(bookings: Booking[], rooms: Room[]) {
+    if (typeof Chart === 'undefined') return;
+
+    const statusCounts = { pending: 0, confirmed: 0, cancelled: 0 };
+    bookings.forEach(b => { if ((statusCounts as any)[b.status] !== undefined) (statusCounts as any)[b.status]++; });
+
+    const ctx1 = document.getElementById('chart-status') as HTMLCanvasElement;
+    if (ctx1) {
+      new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+          labels: ['Pending', 'Confirmed', 'Cancelled'],
+          datasets: [{ data: [statusCounts.pending, statusCounts.confirmed, statusCounts.cancelled],
+            backgroundColor: ['#ffc107', '#28a745', '#dc3545'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    const roomCounts: Record<string, number> = {};
+    bookings.forEach(b => {
+      const name = this.getRoomName(b);
+      if (name) roomCounts[name] = (roomCounts[name] || 0) + 1;
+    });
+    const ctx2 = document.getElementById('chart-rooms') as HTMLCanvasElement;
+    if (ctx2 && Object.keys(roomCounts).length) {
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(roomCounts),
+          datasets: [{ label: 'Bookings', data: Object.values(roomCounts),
+            backgroundColor: 'rgba(26,58,92,0.7)', borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+    }
   }
 }

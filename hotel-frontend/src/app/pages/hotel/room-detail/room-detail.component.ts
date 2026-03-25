@@ -1,5 +1,6 @@
-import { Component, OnInit, signal, inject, input } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { RoomsService } from '../../../core/services/rooms.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -8,252 +9,157 @@ import { Room } from '../../../shared/models/models';
 @Component({
   selector: 'app-room-detail',
   standalone: true,
-  imports: [RouterLink, TranslateModule],
+  imports: [RouterLink, FormsModule, TranslateModule],
   template: `
-    @if (loading()) {
-      <div class="loading-screen">
-        <div class="spinner"></div>
-      </div>
-    } @else if (room()) {
-      <div class="room-detail">
-        <!-- Image gallery -->
-        <div class="gallery">
-          @if (room()!.images.length) {
-            <img class="main-img" [src]="room()!.images[activeImg()]" [alt]="room()!.name" />
-            @if (room()!.images.length > 1) {
-              <div class="thumbs">
-                @for (img of room()!.images; track $index) {
-                  <img
-                    [src]="img"
-                    [alt]="'View ' + $index"
-                    [class.active]="activeImg() === $index"
-                    (click)="activeImg.set($index)"
-                  />
-                }
+    <div class="page-header">
+      <h1>{{ 'hotel.roomDetails' | translate }}</h1>
+    </div>
+
+    <section class="section">
+      <div class="section-container">
+        @if (loading()) {
+          <div class="text-center" style="padding:3rem">
+            <div class="loading-spinner" style="margin:0 auto;border-top-color:var(--primary)"></div>
+          </div>
+        } @else if (!room()) {
+          <div class="text-center" style="padding:3rem">
+            <p>{{ 'common.error' | translate }}</p>
+            <a routerLink="/hotel" class="btn btn-primary mt-1">← {{ 'nav.hotel' | translate }}</a>
+          </div>
+        } @else {
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start">
+            <!-- Left: Images + Description -->
+            <div>
+              <div style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem">
+                <img [src]="room()!.images?.[activeImg()] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800'"
+                     [alt]="room()!.name"
+                     style="width:100%;height:400px;object-fit:cover">
               </div>
-            }
-          } @else {
-            <div class="no-img">🛏️</div>
-          }
-        </div>
 
-        <div class="detail-container">
-          <div class="detail-main">
-            <span class="badge-type">{{ room()!.type }}</span>
-            <h1>{{ room()!.name }}</h1>
-            <div class="meta-row">
-              <span>👥 Max {{ room()!.capacity }} {{ 'room.guests' | translate }}</span>
-              @if (room()!.rating) {
-                <span>⭐ {{ room()!.rating }}/5</span>
-              }
-              @if (room()!.isAvailable) {
-                <span class="available">✅ {{ 'room.available' | translate }}</span>
-              } @else {
-                <span class="not-available">❌ {{ 'room.not_available' | translate }}</span>
-              }
-            </div>
-            <p class="description">{{ room()!.description }}</p>
-
-            @if (room()!.amenities.length) {
-              <div class="amenities-section">
-                <h3>{{ 'room.amenities' | translate }}</h3>
-                <div class="amenities-grid">
-                  @for (a of room()!.amenities; track a) {
-                    <div class="amenity-item">✓ {{ a }}</div>
+              @if ((room()!.images || []).length > 1) {
+                <div style="display:flex;gap:0.5rem;margin-bottom:2rem;overflow-x:auto">
+                  @for (img of room()!.images; track $index) {
+                    <div style="flex:0 0 100px;border-radius:var(--radius-md);overflow:hidden;cursor:pointer"
+                         [style.border]="activeImg() === $index ? '3px solid var(--accent)' : '3px solid transparent'"
+                         (click)="activeImg.set($index)">
+                      <img [src]="img" alt="" style="width:100%;height:70px;object-fit:cover">
+                    </div>
                   }
                 </div>
-              </div>
-            }
-          </div>
+              }
 
-          <div class="booking-panel">
-            <div class="price-box">
-              <div class="price-value">€{{ room()!.pricePerNight }}</div>
-              <div class="price-label">{{ 'room.per_night' | translate }}</div>
+              <h2 style="margin-bottom:1rem">{{ 'hotel.description' | translate }}</h2>
+              <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:2rem">
+                {{ room()!.description }}
+              </p>
+
+              <h3 style="margin-bottom:1rem">{{ 'hotel.services' | translate }}</h3>
+              <div class="room-services">
+                @for (s of (room()!.amenities || []); track s) {
+                  <span class="room-service-tag">
+                    <i class="fas fa-check"></i> {{ s }}
+                  </span>
+                }
+              </div>
             </div>
-            @if (room()!.isAvailable) {
+
+            <!-- Right: Booking Sidebar -->
+            <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow-md);position:sticky;top:calc(var(--nav-height) + 1.5rem)">
+              <h3 style="margin-bottom:0.5rem">{{ room()!.name }}</h3>
+              <div class="room-card-meta" style="margin-bottom:1.5rem">
+                <span><i class="fas fa-user-friends"></i> {{ room()!.capacity }} {{ 'hotel.guests' | translate }}</span>
+                <span><i class="fas fa-star"></i> {{ room()!.rating }}/5</span>
+              </div>
+
+              <div style="text-align:center;margin-bottom:1.5rem">
+                <div style="font-family:var(--font-heading);font-size:2.5rem;color:var(--primary);font-weight:700">
+                  &euro;{{ room()!.pricePerNight }}
+                </div>
+                <div style="color:var(--text-secondary);font-size:0.9rem">{{ 'hotel.perNight' | translate }}</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">{{ 'booking.checkIn' | translate }}</label>
+                <input type="date" class="form-control" [(ngModel)]="checkIn" [min]="today" (change)="calcPrice()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">{{ 'booking.checkOut' | translate }}</label>
+                <input type="date" class="form-control" [(ngModel)]="checkOut" [min]="tomorrow" (change)="calcPrice()">
+              </div>
+
+              @if (nights() > 0) {
+                <div class="booking-summary" style="margin-bottom:1rem">
+                  <div class="booking-summary-row">
+                    <span>&euro;{{ room()!.pricePerNight }} x {{ nights() }} notti</span>
+                    <span>&euro;{{ totalPrice() }}</span>
+                  </div>
+                  <div class="booking-summary-row total">
+                    <span>Totale</span>
+                    <span>&euro;{{ totalPrice() }}</span>
+                  </div>
+                </div>
+              }
+
               @if (auth.isAuthenticated()) {
-                <a routerLink="/prenota" [queryParams]="{ roomId: room()!._id }" class="btn-book">
-                  {{ 'room.book_now' | translate }}
+                <a [routerLink]="['/prenota']"
+                   [queryParams]="{ roomId: room()!._id, checkIn: checkIn, checkOut: checkOut }"
+                   class="btn btn-accent btn-lg btn-block">
+                  <i class="fas fa-calendar-check"></i>
+                  {{ 'hotel.bookNow' | translate }}
                 </a>
               } @else {
-                <a routerLink="/login" class="btn-book">
-                  {{ 'room.login_to_book' | translate }}
+                <a routerLink="/login" class="btn btn-primary btn-lg btn-block">
+                  <i class="fas fa-sign-in-alt"></i>
+                  {{ 'nav.login' | translate }}
                 </a>
               }
-            } @else {
-              <button class="btn-book disabled" disabled>
-                {{ 'room.not_available' | translate }}
-              </button>
-            }
-            <a routerLink="/hotel" class="btn-back">← {{ 'room.back' | translate }}</a>
+
+              <a routerLink="/hotel" class="btn btn-outline btn-block mt-1">
+                ← {{ 'nav.hotel' | translate }}
+              </a>
+            </div>
           </div>
-        </div>
+        }
       </div>
-    } @else {
-      <div class="not-found">
-        <h2>{{ 'room.not_found' | translate }}</h2>
-        <a routerLink="/hotel">← {{ 'room.back' | translate }}</a>
-      </div>
-    }
+    </section>
   `,
-  styles: [`
-    .loading-screen {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-    }
-    .spinner {
-      width: 48px;
-      height: 48px;
-      border: 3px solid rgba(212,175,55,0.1);
-      border-top-color: #d4af37;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .gallery { background: #0a0e16; }
-    .main-img { width: 100%; max-height: 500px; object-fit: cover; display: block; }
-    .no-img {
-      height: 350px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 6rem;
-      background: #131825;
-    }
-    .thumbs {
-      display: flex;
-      gap: 8px;
-      padding: 1rem 1.5rem;
-      overflow-x: auto;
-    }
-    .thumbs img {
-      width: 80px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-    .thumbs img.active { border-color: #d4af37; }
-    .detail-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 3rem;
-      align-items: start;
-    }
-    .badge-type {
-      display: inline-block;
-      padding: 4px 14px;
-      background: rgba(212,175,55,0.15);
-      border: 1px solid rgba(212,175,55,0.4);
-      color: #d4af37;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      text-transform: capitalize;
-      margin-bottom: 0.75rem;
-    }
-    .detail-main h1 {
-      font-family: 'Playfair Display', serif;
-      color: #fff;
-      font-size: 2rem;
-      margin: 0 0 1rem;
-    }
-    .meta-row {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      color: #aaa;
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-    .available { color: #2ecc71; }
-    .not-available { color: #e74c3c; }
-    .description { color: #b0b8c8; line-height: 1.8; font-size: 1rem; margin-bottom: 2rem; }
-    .amenities-section h3 { color: #d4af37; margin: 0 0 1rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .amenities-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 0.5rem;
-    }
-    .amenity-item {
-      color: #aaa;
-      font-size: 0.875rem;
-      padding: 0.4rem 0;
-    }
-    .booking-panel {
-      background: #131825;
-      border: 1px solid rgba(212,175,55,0.2);
-      border-radius: 16px;
-      padding: 2rem;
-      position: sticky;
-      top: 90px;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .price-box { text-align: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .price-value { font-size: 2.5rem; font-weight: 700; color: #d4af37; font-family: 'Playfair Display', serif; }
-    .price-label { color: #888; font-size: 0.85rem; }
-    .btn-book {
-      display: block;
-      text-align: center;
-      padding: 1rem;
-      background: #d4af37;
-      color: #0f141e;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1rem;
-      transition: background 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-book:hover:not(.disabled) { background: #c9a227; }
-    .btn-book.disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-back {
-      display: block;
-      text-align: center;
-      padding: 0.75rem;
-      color: #888;
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.2s;
-    }
-    .btn-back:hover { color: #d4af37; }
-    .not-found {
-      text-align: center;
-      padding: 6rem 1.5rem;
-      color: #888;
-    }
-    .not-found h2 { color: #e0e0e0; margin-bottom: 1rem; }
-    .not-found a { color: #d4af37; text-decoration: none; }
-    @media (max-width: 768px) {
-      .detail-container { grid-template-columns: 1fr; }
-      .booking-panel { position: static; }
-    }
-  `],
 })
 export class RoomDetailComponent implements OnInit {
-  id = input.required<string>();
-  auth = inject(AuthService);
-
-  loading = signal(true);
-  room = signal<Room | null>(null);
+  room      = signal<Room | null>(null);
+  loading   = signal(true);
   activeImg = signal(0);
+  checkIn   = '';
+  checkOut  = '';
 
-  constructor(private roomsService: RoomsService) {}
+  today    = new Date().toISOString().split('T')[0];
+  tomorrow = (() => { const d = new Date(); d.setDate(d.getDate()+1); return d.toISOString().split('T')[0]; })();
+
+  nights() {
+    if (!this.checkIn || !this.checkOut) return 0;
+    const ms = new Date(this.checkOut).getTime() - new Date(this.checkIn).getTime();
+    return Math.max(0, Math.floor(ms / 86400000));
+  }
+
+  totalPrice() {
+    const r = this.room();
+    return r ? this.nights() * r.pricePerNight : 0;
+  }
+
+  calcPrice() { /* reactive via nights() */ }
+
+  constructor(
+    private route: ActivatedRoute,
+    private roomsService: RoomsService,
+    public auth: AuthService,
+  ) {}
 
   ngOnInit() {
-    this.roomsService.getOne(this.id()).subscribe({
-      next: (r) => {
-        this.room.set(r);
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) { this.loading.set(false); return; }
+
+    this.roomsService.getOne(id).subscribe({
+      next: (data: any) => {
+        this.room.set(data?.data ?? data);
         this.loading.set(false);
       },
       error: () => this.loading.set(false),
