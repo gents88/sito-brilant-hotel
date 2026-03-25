@@ -237,6 +237,48 @@ nights = (checkOut - checkIn) in giorni
 
 ---
 
-## 📄 Licenza
+## � Full-Stack Setup (NestJS + Angular 21)
+
+### Prerequisites
+- **Node.js** ≥ 20, **npm** ≥ 10
+- **MongoDB** ≥ 7 (local or Atlas)
+- **Groq API Key** — [console.groq.com](https://console.groq.com)
+
+### Backend
+
+```bash
+cd hotel-backend
+npm install
+cp .env.example .env   # then edit with your values
+npm run start:dev      # → http://localhost:3000
+```
+
+Key `.env` variables:
+
+| Variable | Description |
+|----------|-------------|
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Strong random secret |
+| `GROQ_API_KEY` | Groq API key |
+
+### Frontend
+
+```bash
+cd hotel-frontend
+npm install
+npm start              # → http://localhost:4200
+```
+
+### First Admin User
+
+After registering, set role via MongoDB shell:
+
+```js
+db.users.updateOne({ email: 'your@email.com' }, { $set: { role: 'admin' } })
+```
+
+---
+
+## �📄 Licenza
 
 © 2026 Hotel Brilant. Tutti i diritti riservati.
