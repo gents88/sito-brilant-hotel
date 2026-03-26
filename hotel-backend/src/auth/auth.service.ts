@@ -26,7 +26,7 @@ export class AuthService {
     const hashed = await bcrypt.hash(dto.password, 12);
     const user = await this.userModel.create({ ...dto, password: hashed });
 
-    const token = this.signToken(user);
+    const token = this.generateToken(user);
     return { user, token };
   }
 
@@ -34,16 +34,62 @@ export class AuthService {
     const user = await this.userModel.findOne({ email: dto.email });
     if (!user) throw new UnauthorizedException('Invalid credentials');
 
+    if (!user.password) {
+      throw new UnauthorizedException(
+        'This account uses social login. Please sign in with Google or Facebook.',
+      );
+    }
+
     const valid = await bcrypt.compare(dto.password, user.password);
     if (!valid) throw new UnauthorizedException('Invalid credentials');
 
-    const token = this.signToken(user);
+    const token = this.generateToken(user);
     return { user, token };
   }
 
-  private signToken(user: UserDocument): string {
+  async getProfile(userId: string) {
+    const user = await this.userModel.findById(userId).select('-password');
+    if (!user) throw new NotFoundException('User not found');
+    return user;
+  }
+
+  async validateOAuthUser(profile: {
+    provider: string;
+    providerId: string;
+    email: string;
+    name: string;
+    avatar?: string;
+  }): Promise<UserDocument> {
+    let user = await this.userModel.findOne({
+      $or: [
+        { provider: profile.provider, providerId: profile.providerId },
+        { email: profile.email },
+      ],
+    });
+
+    if (!user) {
+      user = await this.userModel.create({
+        name: profile.name,
+        email: profile.email,
+        password: null,
+        provider: profile.provider,
+        providerId: profile.providerId,
+        avatar: profile.avatar,
+      });
+    } else if (!user.providerId) {
+      // Link OAuth provider to existing local account
+      (user as any).provider = profile.provider;
+      (user as any).providerId = profile.providerId;
+      if (profile.avatar) (user as any).avatar = profile.avatar;
+      await user.save();
+    }
+
+    return user;
+  }
+
+  generateToken(user: UserDocument): string {
     return this.jwtService.sign({
-      sub: user._id.toString(),
+      sub: (user as any)._id.toString(),
       email: user.email,
       role: user.role,
     });

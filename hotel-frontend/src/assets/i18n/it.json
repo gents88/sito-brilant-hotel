@@ -6,6 +6,7 @@
     "hotel": "Hotel",
     "restaurant": "Ristorante",
     "booking": "Prenota",
+    "book": "Prenota",
     "login": "Accedi",
     "signup": "Registrati",
     "admin": "Admin",
@@ -99,7 +100,29 @@
     "next": "Avanti",
     "back": "Indietro",
     "nightsCount": "notte|notti",
-    "guestsCount": "ospite|ospiti"
+    "guestsCount": "ospite|ospiti",
+    "stepPayment": "Pagamento",
+    "choosePayment": "Scegli il metodo di pagamento",
+    "paymentSubtitle": "Seleziona come pagare la tua prenotazione.",
+    "paypalDesc": "Paga in sicurezza tramite il tuo conto PayPal.",
+    "bankTransfer": "Bonifico Bancario",
+    "ibanDesc": "Trasferisci i fondi direttamente sul nostro conto entro 48 ore.",
+    "card": "Carta di Credito / Debito",
+    "cardDesc": "Pagamento sicuro con carta tramite Stripe.",
+    "payAtHotel": "Paga in Hotel",
+    "payAtHotelDesc": "Nessun pagamento online — paga al check-in.",
+    "bankDetails": "Dettagli Bonifico",
+    "bankName": "Banca",
+    "accountHolder": "Intestatario",
+    "paymentMethod": "Metodo di Pagamento",
+    "payAtHotelInfo": "La tua prenotazione è confermata. Il pagamento sarà riscosso al check-in.",
+    "cardSecureInfo": "I tuoi dati della carta vengono elaborati in sicurezza da Stripe. Non archiviamo mai i dati della carta.",
+    "securePayment": "Pagamento Sicuro con Carta",
+    "stripeInfo": "Il pagamento è criptato ed elaborato da Stripe.",
+    "cardDetails": "Dati della Carta",
+    "payNow": "Paga Ora",
+    "paymentSuccess": "Pagamento Riuscito!",
+    "paymentSuccessText": "Il pagamento è stato elaborato. Grazie!"
   },
   "restaurant": {
     "title": "Il Nostro Ristorante",
@@ -151,6 +174,9 @@
     "hasAccount": "Hai già un account?",
     "forgotPassword": "Password dimenticata?",
     "orContinue": "oppure continua con",
+    "loginGoogle": "Continua con Google",
+    "loginFacebook": "Continua con Facebook",
+    "orEmail": "oppure accedi con email",
     "errorLogin": "Email o password non validi",
     "errorSignup": "Registrazione fallita. Riprova.",
     "errorPassMatch": "Le password non corrispondono"
@@ -171,7 +197,17 @@
       "bookings": "Prenotazioni Hotel",
       "restaurant": "Prenotazioni Ristorante",
       "rooms": "Gestione Camere",
-      "menu": "Gestione Menu"
+      "menu": "Gestione Menu",
+      "payments": "Pagamenti"
+    },
+    "records": "Registrazioni",
+    "payment": {
+      "all": "Tutti",
+      "pending": "In Attesa",
+      "paid": "Pagato",
+      "failed": "Fallito",
+      "method": "Metodo",
+      "status": "Pagamento"
     },
     "status": {
       "pending": "In Attesa",
@@ -234,13 +270,18 @@
     "aboutText": "Hotel Brilant offre un'esperienza unica di ospitalità, combinando eleganza tradizionale e comfort moderno nel cuore della città.",
     "quickLinks": "Link Rapidi",
     "contact": "Contattaci",
-    "address": "Via Roma 123, 00100 Roma",
+    "address": "Bulevar Gjergj Fishta, Shengjin, Albania",
     "phone": "+39 06 1234567",
     "email": "info@hotelbrilant.com",
     "social": "Seguici",
     "rights": "© 2026 Hotel Brilant. Tutti i diritti riservati.",
     "privacy": "Privacy Policy",
     "terms": "Termini e Condizioni"
+  },
+  "chatbot": {
+    "online": "Online",
+    "welcome": "Ciao! Sono Brilant Assistant. Come posso aiutarti oggi?",
+    "placeholder": "Scrivi un messaggio..."
   },
   "common": {
     "loading": "Caricamento...",

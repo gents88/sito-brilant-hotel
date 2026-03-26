@@ -6,6 +6,7 @@
     "hotel": "Hotel",
     "restaurant": "Restaurant",
     "booking": "Book Now",
+    "book": "Book Now",
     "login": "Login",
     "signup": "Sign Up",
     "admin": "Admin",
@@ -95,11 +96,33 @@
     "errorFields": "Please fill in all required fields",
     "step1": "Dates & Room",
     "step2": "Personal Details",
+    "stepPayment": "Payment",
     "step3": "Confirmation",
     "next": "Next",
     "back": "Back",
     "nightsCount": "night|nights",
-    "guestsCount": "guest|guests"
+    "guestsCount": "guest|guests",
+    "choosePayment": "Choose Payment Method",
+    "paymentSubtitle": "Select how you'd like to pay for your booking.",
+    "paypalDesc": "Pay securely via your PayPal account.",
+    "bankTransfer": "Bank Transfer",
+    "ibanDesc": "Transfer funds directly to our account within 48 hours.",
+    "card": "Credit / Debit Card",
+    "cardDesc": "Secure card payment powered by Stripe.",
+    "payAtHotel": "Pay at Hotel",
+    "payAtHotelDesc": "No online payment required — pay on arrival.",
+    "bankDetails": "Bank Transfer Details",
+    "bankName": "Bank",
+    "accountHolder": "Account Holder",
+    "paymentMethod": "Payment Method",
+    "payAtHotelInfo": "Your booking is confirmed. Payment will be collected upon check-in.",
+    "cardSecureInfo": "Your card details are processed securely by Stripe. We never store card data.",
+    "securePayment": "Secure Card Payment",
+    "stripeInfo": "Payment is encrypted and processed by Stripe.",
+    "cardDetails": "Card Details",
+    "payNow": "Pay Now",
+    "paymentSuccess": "Payment Successful!",
+    "paymentSuccessText": "Your payment has been processed. Thank you!"
   },
   "restaurant": {
     "title": "Our Restaurant",
@@ -151,6 +174,9 @@
     "hasAccount": "Already have an account?",
     "forgotPassword": "Forgot password?",
     "orContinue": "or continue with",
+    "loginGoogle": "Continue with Google",
+    "loginFacebook": "Continue with Facebook",
+    "orEmail": "or sign in with email",
     "errorLogin": "Invalid email or password",
     "errorSignup": "Signup failed. Please try again.",
     "errorPassMatch": "Passwords do not match"
@@ -171,7 +197,17 @@
       "bookings": "Hotel Bookings",
       "restaurant": "Restaurant Reservations",
       "rooms": "Room Management",
-      "menu": "Menu Management"
+      "menu": "Menu Management",
+      "payments": "Payments"
+    },
+    "records": "Records",
+    "payment": {
+      "all": "All",
+      "pending": "Pending",
+      "paid": "Paid",
+      "failed": "Failed",
+      "method": "Method",
+      "status": "Payment"
     },
     "status": {
       "pending": "Pending",
@@ -241,6 +277,11 @@
     "rights": "© 2026 Hotel Brilant. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions"
+  },
+  "chatbot": {
+    "online": "Online",
+    "welcome": "Hello! I'm Brilant Assistant. How can I help you today?",
+    "placeholder": "Type a message..."
   },
   "common": {
     "loading": "Loading...",

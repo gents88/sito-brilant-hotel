@@ -7,4 +7,5 @@ export declare class CreateBookingDto {
     checkOut: string;
     numberOfGuests: number;
     specialRequests?: string;
+    paymentMethod?: string;
 }

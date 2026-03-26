@@ -67,6 +67,18 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Booking.prototype, "adminNotes", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ enum: ['paypal', 'iban', 'card', 'hotel'], default: 'hotel' }),
+    __metadata("design:type", String)
+], Booking.prototype, "paymentMethod", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ enum: ['pending', 'paid', 'failed'], default: 'pending' }),
+    __metadata("design:type", String)
+], Booking.prototype, "paymentStatus", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ type: Object, default: {} }),
+    __metadata("design:type", Object)
+], Booking.prototype, "paymentDetails", void 0);
 exports.Booking = Booking = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Booking);

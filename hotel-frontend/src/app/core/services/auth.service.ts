@@ -38,6 +38,20 @@ export class AuthService {
       .pipe(tap((res) => this.saveSession(res)));
   }
 
+  /** Called by the OAuth callback component after receiving token from URL */
+  loginWithToken(token: string, user: User) {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(user));
+    this._user.set(user);
+  }
+
+  /** Fetch the logged-in user profile (used after OAuth callback) */
+  fetchProfile(token: string) {
+    return this.http.get<User>(`${environment.apiUrl}/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
   logout() {
     this.clearSession();
     this.router.navigate(['/']);
@@ -59,3 +73,4 @@ export class AuthService {
     this._user.set(null);
   }
 }
+

@@ -28,6 +28,9 @@ import { TranslateModule } from '@ngx-translate/core';
         <a routerLink="menu" routerLinkActive="active" class="admin-nav-item">
           <i class="fas fa-book-open"></i> {{ 'admin.tabs.menu' | translate }}
         </a>
+        <a routerLink="payments" routerLinkActive="active" class="admin-nav-item">
+          <i class="fas fa-credit-card"></i> {{ 'admin.tabs.payments' | translate }}
+        </a>
         <a routerLink="/" class="admin-nav-item" style="margin-top:auto;">
           <i class="fas fa-arrow-left"></i> {{ 'nav.home' | translate }}
         </a>

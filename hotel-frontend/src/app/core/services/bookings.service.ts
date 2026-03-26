@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { Booking } from '../../shared/models/models';
+import { Booking, PaymentMethod } from '../../shared/models/models';
 
 @Injectable({ providedIn: 'root' })
 export class BookingsService {
@@ -18,6 +18,7 @@ export class BookingsService {
     checkOut: string;
     numberOfGuests: number;
     specialRequests?: string;
+    paymentMethod?: PaymentMethod;
   }) {
     return this.http.post<Booking>(this.base, data);
   }
@@ -42,3 +43,4 @@ export class BookingsService {
     return this.http.patch<Booking>(`${this.base}/${id}/notes`, { adminNotes });
   }
 }
+

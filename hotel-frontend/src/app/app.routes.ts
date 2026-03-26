@@ -42,6 +42,21 @@ export const routes: Routes = [
       import('./pages/auth/register/register.component').then((m) => m.RegisterComponent),
   },
   {
+    path: 'auth/callback',
+    loadComponent: () =>
+      import('./pages/auth/oauth-callback/oauth-callback.component').then(
+        (m) => m.OAuthCallbackComponent,
+      ),
+  },
+  {
+    path: 'payments/card',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/booking/card-payment/card-payment.component').then(
+        (m) => m.CardPaymentComponent,
+      ),
+  },
+  {
     path: 'admin',
     canActivate: [adminGuard],
     loadComponent: () =>
@@ -85,6 +100,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/admin/menu-management/menu-management.component').then(
             (m) => m.MenuManagementComponent,
+          ),
+      },
+      {
+        path: 'payments',
+        loadComponent: () =>
+          import('./pages/admin/payments-management/payments-management.component').then(
+            (m) => m.PaymentsManagementComponent,
           ),
       },
     ],

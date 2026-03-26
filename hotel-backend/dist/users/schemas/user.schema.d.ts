@@ -6,6 +6,9 @@ export declare class User {
     password: string;
     role: string;
     isActive: boolean;
+    provider: string;
+    providerId: string;
+    avatar: string;
 }
 export declare const UserSchema: import("mongoose").Schema<User, import("mongoose").Model<User, any, any, any, Document<unknown, any, User, any, {}> & User & {
     _id: import("mongoose").Types.ObjectId;

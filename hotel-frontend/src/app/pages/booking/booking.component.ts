@@ -1,12 +1,13 @@
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { SlicePipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BookingsService } from '../../core/services/bookings.service';
 import { RoomsService } from '../../core/services/rooms.service';
 import { AuthService } from '../../core/services/auth.service';
-import { Room } from '../../shared/models/models';
+import { PaymentsService } from '../../core/services/payments.service';
+import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/models';
 
 @Component({
   selector: 'app-booking',
@@ -33,6 +34,10 @@ import { Room } from '../../shared/models/models';
           </div>
           <div class="booking-step" [class.active]="step()===3" [class.completed]="step()>3">
             <span class="booking-step-num">3</span>
+            <span>{{ 'booking.stepPayment' | translate }}</span>
+          </div>
+          <div class="booking-step" [class.active]="step()===4" [class.completed]="step()>4">
+            <span class="booking-step-num">4</span>
             <span>{{ 'booking.step3' | translate }}</span>
           </div>
         </div>
@@ -176,8 +181,120 @@ import { Room } from '../../shared/models/models';
           </div>
         }
 
-        <!-- ── STEP 3: Confirm ── -->
-        @if (step() === 3 && !success()) {
+        <!-- ── STEP 3: Payment method ── -->
+        @if (step() === 3) {
+          <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+            <h3 style="margin-bottom:0.5rem;">{{ 'booking.choosePayment' | translate }}</h3>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:0.9rem;">
+              {{ 'booking.paymentSubtitle' | translate }}
+            </p>
+
+            <!-- Payment method cards -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+
+              <!-- PayPal -->
+              <div class="payment-option" [class.selected]="paymentMethod() === 'paypal'"
+                   (click)="paymentMethod.set('paypal')">
+                <i class="fab fa-paypal" style="font-size:1.8rem;color:#003087;margin-bottom:0.5rem;display:block;"></i>
+                <strong>PayPal</strong>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.3rem 0 0;">
+                  {{ 'booking.paypalDesc' | translate }}
+                </p>
+              </div>
+
+              <!-- IBAN -->
+              <div class="payment-option" [class.selected]="paymentMethod() === 'iban'"
+                   (click)="selectIban()">
+                <i class="fas fa-university" style="font-size:1.8rem;color:var(--primary);margin-bottom:0.5rem;display:block;"></i>
+                <strong>{{ 'booking.bankTransfer' | translate }}</strong>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.3rem 0 0;">
+                  {{ 'booking.ibanDesc' | translate }}
+                </p>
+              </div>
+
+              <!-- Card -->
+              <div class="payment-option" [class.selected]="paymentMethod() === 'card'"
+                   (click)="paymentMethod.set('card')">
+                <i class="fas fa-credit-card" style="font-size:1.8rem;color:var(--accent);margin-bottom:0.5rem;display:block;"></i>
+                <strong>{{ 'booking.card' | translate }}</strong>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.3rem 0 0;">
+                  {{ 'booking.cardDesc' | translate }}
+                </p>
+              </div>
+
+              <!-- Pay at Hotel -->
+              <div class="payment-option" [class.selected]="paymentMethod() === 'hotel'"
+                   (click)="paymentMethod.set('hotel')">
+                <i class="fas fa-hotel" style="font-size:1.8rem;color:var(--success, #28a745);margin-bottom:0.5rem;display:block;"></i>
+                <strong>{{ 'booking.payAtHotel' | translate }}</strong>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.3rem 0 0;">
+                  {{ 'booking.payAtHotelDesc' | translate }}
+                </p>
+              </div>
+            </div>
+
+            <!-- IBAN details panel -->
+            @if (paymentMethod() === 'iban' && ibanDetails()) {
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1.5rem;border-left:4px solid var(--primary);">
+                <h4 style="margin-bottom:1rem;"><i class="fas fa-info-circle"></i> {{ 'booking.bankDetails' | translate }}</h4>
+                <div style="display:grid;gap:0.5rem;font-size:0.92rem;">
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="color:var(--text-secondary);">{{ 'booking.bankName' | translate }}</span>
+                    <strong>{{ ibanDetails()!.bankName }}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="color:var(--text-secondary);">IBAN</span>
+                    <strong style="font-family:monospace;">{{ ibanDetails()!.iban }}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="color:var(--text-secondary);">SWIFT/BIC</span>
+                    <strong style="font-family:monospace;">{{ ibanDetails()!.swift }}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="color:var(--text-secondary);">{{ 'booking.accountHolder' | translate }}</span>
+                    <strong>{{ ibanDetails()!.accountHolder }}</strong>
+                  </div>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+                  <i class="fas fa-exclamation-triangle" style="color:var(--warning, #ffc107);"></i>
+                  {{ ibanDetails()!.instructions }}
+                </p>
+              </div>
+            }
+
+            <!-- Card info -->
+            @if (paymentMethod() === 'card') {
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1.5rem;border-left:4px solid var(--accent);">
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;">
+                  <i class="fas fa-lock" style="color:var(--accent);"></i>
+                  {{ 'booking.cardSecureInfo' | translate }}
+                </p>
+              </div>
+            }
+
+            <!-- Pay at hotel info -->
+            @if (paymentMethod() === 'hotel') {
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1.5rem;border-left:4px solid var(--success, #28a745);">
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;">
+                  <i class="fas fa-check-circle" style="color:var(--success, #28a745);"></i>
+                  {{ 'booking.payAtHotelInfo' | translate }}
+                </p>
+              </div>
+            }
+
+            <div style="display:flex;justify-content:space-between;margin-top:1rem;">
+              <button class="btn btn-outline" (click)="step.set(2)">
+                <i class="fas fa-arrow-left"></i> {{ 'booking.back' | translate }}
+              </button>
+              <button class="btn btn-primary btn-lg" (click)="step.set(4)">
+                {{ 'booking.next' | translate }} <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- ── STEP 4: Confirm ── -->
+        @if (step() === 4 && !success()) {
           <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
             <h3 style="margin-bottom:1.5rem;">{{ 'booking.summary' | translate }}</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
@@ -232,6 +349,15 @@ import { Room } from '../../shared/models/models';
                     <strong>{{ 'booking.notes' | translate }}:</strong> {{ guestForm.value.specialRequests }}
                   </p>
                 }
+                <div style="margin-top:1rem;padding:0.75rem;background:var(--bg-secondary);border-radius:var(--radius-md);">
+                  <p style="font-size:0.85rem;color:var(--text-secondary);margin:0 0 0.25rem;">{{ 'booking.paymentMethod' | translate }}</p>
+                  <strong style="text-transform:capitalize;">
+                    @if (paymentMethod() === 'paypal') { <i class="fab fa-paypal"></i> PayPal }
+                    @if (paymentMethod() === 'iban') { <i class="fas fa-university"></i> {{ 'booking.bankTransfer' | translate }} }
+                    @if (paymentMethod() === 'card') { <i class="fas fa-credit-card"></i> {{ 'booking.card' | translate }} }
+                    @if (paymentMethod() === 'hotel') { <i class="fas fa-hotel"></i> {{ 'booking.payAtHotel' | translate }} }
+                  </strong>
+                </div>
               </div>
             </div>
 
@@ -253,7 +379,7 @@ import { Room } from '../../shared/models/models';
             }
 
             <div style="display:flex;justify-content:space-between;margin-top:1.5rem;">
-              <button class="btn btn-outline" (click)="step.set(2)" [disabled]="submitting()">
+              <button class="btn btn-outline" (click)="step.set(3)" [disabled]="submitting()">
                 <i class="fas fa-arrow-left"></i> {{ 'booking.back' | translate }}
               </button>
               <button class="btn btn-accent btn-lg" (click)="confirmBooking()" [disabled]="submitting()">
@@ -274,6 +400,20 @@ import { Room } from '../../shared/models/models';
             <div class="success-icon"><i class="fas fa-check"></i></div>
             <h2>{{ 'booking.success' | translate }}</h2>
             <p>{{ 'booking.successText' | translate }}</p>
+
+            @if (paymentMethod() === 'iban' && ibanDetails()) {
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;text-align:left;max-width:440px;margin:1.5rem auto 0;">
+                <h4 style="margin-bottom:0.75rem;"><i class="fas fa-university"></i> {{ 'booking.bankDetails' | translate }}</h4>
+                <p style="font-size:0.85rem;margin-bottom:0.4rem;"><strong>IBAN:</strong> <span style="font-family:monospace;">{{ ibanDetails()!.iban }}</span></p>
+                <p style="font-size:0.85rem;margin-bottom:0.4rem;"><strong>SWIFT:</strong> <span style="font-family:monospace;">{{ ibanDetails()!.swift }}</span></p>
+                <p style="font-size:0.85rem;margin-bottom:0.4rem;"><strong>{{ 'booking.accountHolder' | translate }}:</strong> {{ ibanDetails()!.accountHolder }}</p>
+                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.75rem;">
+                  <i class="fas fa-exclamation-triangle" style="color:var(--warning, #ffc107);"></i>
+                  {{ ibanDetails()!.instructions }}
+                </p>
+              </div>
+            }
+
             <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
               <a routerLink="/" class="btn btn-primary">
                 <i class="fas fa-home"></i> Home
@@ -301,13 +441,26 @@ import { Room } from '../../shared/models/models';
     }
     .booking-room-option:hover { border-color: var(--primary-light); background: var(--bg-secondary); }
     .booking-room-option.selected { border-color: var(--accent); background: rgba(212,175,55,0.05); }
+
+    .payment-option {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+    .payment-option:hover { border-color: var(--primary-light); background: var(--bg-secondary); }
+    .payment-option.selected { border-color: var(--accent); background: rgba(212,175,55,0.05); }
   `],
 })
 export class BookingComponent implements OnInit {
   private bookingsService = inject(BookingsService);
   private roomsService    = inject(RoomsService);
   private auth            = inject(AuthService);
+  private paymentsService = inject(PaymentsService);
   private route           = inject(ActivatedRoute);
+  private router          = inject(Router);
   private fb              = inject(FormBuilder);
 
   step            = signal(1);
@@ -322,6 +475,9 @@ export class BookingComponent implements OnInit {
   submitting      = signal(false);
   step1Error      = signal('');
   bookingError    = signal('');
+  paymentMethod   = signal<PaymentMethod>('hotel');
+  ibanDetails     = signal<IbanDetails | null>(null);
+  createdBooking  = signal<Booking | null>(null);
 
   today    = new Date().toISOString().split('T')[0];
   tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -384,6 +540,15 @@ export class BookingComponent implements OnInit {
     this.step.set(3);
   }
 
+  selectIban() {
+    this.paymentMethod.set('iban');
+    if (!this.ibanDetails()) {
+      this.paymentsService.getIbanDetails().subscribe({
+        next: (d) => this.ibanDetails.set(d),
+      });
+    }
+  }
+
   confirmBooking() {
     this.submitting.set(true);
     this.bookingError.set('');
@@ -397,9 +562,52 @@ export class BookingComponent implements OnInit {
       checkOut:        this.checkOut(),
       numberOfGuests:  this.guestCount(),
       specialRequests: v.specialRequests || undefined,
+      paymentMethod:   this.paymentMethod(),
     }).subscribe({
-      next: () => {
+      next: (booking) => {
+        this.createdBooking.set(booking);
         this.submitting.set(false);
+
+        const method = this.paymentMethod();
+
+        if (method === 'hotel' || method === 'iban') {
+          this.success.set(true);
+          return;
+        }
+
+        if (method === 'paypal') {
+          this.paymentsService.createPaypalOrder(booking._id).subscribe({
+            next: (res) => {
+              if (res.approvalUrl) {
+                window.location.href = res.approvalUrl;
+              } else {
+                this.success.set(true);
+              }
+            },
+            error: () => {
+              // Booking created but PayPal failed — show success anyway
+              this.success.set(true);
+            },
+          });
+          return;
+        }
+
+        if (method === 'card') {
+          this.paymentsService.createCardPaymentIntent(booking._id).subscribe({
+            next: (res) => {
+              // Store clientSecret for Stripe.js and redirect to payment page
+              sessionStorage.setItem('stripe_client_secret', res.clientSecret);
+              sessionStorage.setItem('booking_id', booking._id);
+              this.router.navigate(['/payments/card']);
+            },
+            error: () => {
+              // Stripe not configured — show success with pending status
+              this.success.set(true);
+            },
+          });
+          return;
+        }
+
         this.success.set(true);
       },
       error: (err) => {

@@ -6,6 +6,7 @@
     "hotel": "Hoteli",
     "restaurant": "Restoranti",
     "booking": "Rezervo",
+    "book": "Rezervo",
     "login": "Hyr",
     "signup": "Regjistrohu",
     "admin": "Admin",
@@ -99,7 +100,29 @@
     "next": "Vazhdo",
     "back": "Kthehu",
     "nightsCount": "natë|netë",
-    "guestsCount": "mysafir|mysafirë"
+    "guestsCount": "mysafir|mysafirë",
+    "stepPayment": "Pagesa",
+    "choosePayment": "Zgjidh Metodën e Pagesës",
+    "paymentSubtitle": "Zgjidhni si doni të paguani rezervimin.",
+    "paypalDesc": "Paguani me siguri përmes llogarisë tuaj PayPal.",
+    "bankTransfer": "Transfertë Bankare",
+    "ibanDesc": "Transferoni fondet drejtpërdrejt në llogarinë tonë brenda 48 orëve.",
+    "card": "Kartë Krediti / Debiti",
+    "cardDesc": "Pagesë e sigurt me kartë nëpërmjet Stripe.",
+    "payAtHotel": "Paguaj në Hotel",
+    "payAtHotelDesc": "Nuk kërkohet pagesë online — paguani me arritjen.",
+    "bankDetails": "Detajet e Transfertës",
+    "bankName": "Banka",
+    "accountHolder": "Mbajtësi i Llogarisë",
+    "paymentMethod": "Metoda e Pagesës",
+    "payAtHotelInfo": "Rezervimi juaj është konfirmuar. Pagesa do të kryhet gjatë check-in.",
+    "cardSecureInfo": "Detajet e kartës suaj procesohen me siguri nga Stripe. Nuk ruajmë kurrë të dhëna karte.",
+    "securePayment": "Pagesë e Sigurt me Kartë",
+    "stripeInfo": "Pagesa është e enkriptuar dhe procesohet nga Stripe.",
+    "cardDetails": "Detajet e Kartës",
+    "payNow": "Paguaj Tani",
+    "paymentSuccess": "Pagesa u Krye!",
+    "paymentSuccessText": "Pagesa juaj u procesua. Faleminderit!"
   },
   "restaurant": {
     "title": "Restoranti Ynë",
@@ -151,6 +174,9 @@
     "hasAccount": "Keni tashmë llogari?",
     "forgotPassword": "Keni harruar fjalëkalimin?",
     "orContinue": "ose vazhdoni me",
+    "loginGoogle": "Vazhdo me Google",
+    "loginFacebook": "Vazhdo me Facebook",
+    "orEmail": "ose hyrja me email",
     "errorLogin": "Email ose fjalëkalim i pavlefshëm",
     "errorSignup": "Regjistrimi dështoi. Provoni përsëri.",
     "errorPassMatch": "Fjalëkalimet nuk përputhen"
@@ -171,7 +197,17 @@
       "bookings": "Rezervime Hoteli",
       "restaurant": "Rezervime Restoranti",
       "rooms": "Menaxhimi i Dhomave",
-      "menu": "Menaxhimi i Menusë"
+      "menu": "Menaxhimi i Menusë",
+      "payments": "Pagesat"
+    },
+    "records": "Regjistrime",
+    "payment": {
+      "all": "Të gjitha",
+      "pending": "Në Pritje",
+      "paid": "Paguar",
+      "failed": "Dështuar",
+      "method": "Metoda",
+      "status": "Pagesa"
     },
     "status": {
       "pending": "Në Pritje",
@@ -241,6 +277,11 @@
     "rights": "© 2026 Hotel Brilant. Të gjitha të drejtat e rezervuara.",
     "privacy": "Politika e Privatësisë",
     "terms": "Kushtet e Përdorimit"
+  },
+  "chatbot": {
+    "online": "Online",
+    "welcome": "Përshëndetje! Jam Asistenti Brilant. Si mund t'ju ndihmoj sot?",
+    "placeholder": "Shkruani një mesazh..."
   },
   "common": {
     "loading": "Duke u ngarkuar...",

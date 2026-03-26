@@ -11,7 +11,7 @@ export class User {
   @Prop({ required: true, unique: true, lowercase: true, trim: true })
   email: string;
 
-  @Prop({ required: true })
+  @Prop({ default: null })
   password: string;
 
   @Prop({ enum: ['user', 'admin'], default: 'user' })
@@ -19,6 +19,15 @@ export class User {
 
   @Prop({ default: true })
   isActive: boolean;
+
+  @Prop({ enum: ['local', 'google', 'facebook'], default: 'local' })
+  provider: string;
+
+  @Prop({ default: null })
+  providerId: string;
+
+  @Prop({ default: null })
+  avatar: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

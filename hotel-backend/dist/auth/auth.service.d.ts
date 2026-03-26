@@ -23,5 +23,17 @@ export declare class AuthService {
         };
         token: string;
     }>;
-    private signToken;
+    getProfile(userId: string): Promise<import("mongoose").Document<unknown, {}, UserDocument, {}, {}> & User & import("mongoose").Document<import("mongoose").Types.ObjectId, any, any, Record<string, any>, {}> & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }>;
+    validateOAuthUser(profile: {
+        provider: string;
+        providerId: string;
+        email: string;
+        name: string;
+        avatar?: string;
+    }): Promise<UserDocument>;
+    generateToken(user: UserDocument): string;
 }

@@ -29,6 +29,7 @@ import { Booking } from '../../../shared/models/models';
               <th>{{ 'booking.guests' | translate }}</th>
               <th>{{ 'admin.booking.amount' | translate }}</th>
               <th>{{ 'admin.booking.status' | translate }}</th>
+              <th>{{ 'admin.payment.status' | translate }}</th>
               <th>{{ 'admin.booking.actions' | translate }}</th>
             </tr></thead>
             <tbody>
@@ -48,6 +49,18 @@ import { Booking } from '../../../shared/models/models';
                   <td>{{ b.numberOfGuests }}</td>
                   <td><strong>&euro;{{ b.totalPrice }}</strong></td>
                   <td><span class="badge" [class]="'badge-' + b.status">{{ b.status }}</span></td>
+                  <td>
+                    <span style="font-size:0.78rem;display:flex;align-items:center;gap:0.25rem;">
+                      @if (b.paymentMethod === 'paypal') { <i class="fab fa-paypal" style="color:#003087;"></i> }
+                      @if (b.paymentMethod === 'iban') { <i class="fas fa-university" style="color:var(--primary);"></i> }
+                      @if (b.paymentMethod === 'card') { <i class="fas fa-credit-card" style="color:var(--accent);"></i> }
+                      @if (!b.paymentMethod || b.paymentMethod === 'hotel') { <i class="fas fa-hotel"></i> }
+                      <span [style.color]="b.paymentStatus === 'paid' ? 'var(--success,#28a745)' :
+                                           b.paymentStatus === 'failed' ? 'var(--danger,#dc3545)' : 'var(--text-secondary)'">
+                        {{ b.paymentStatus || 'pending' }}
+                      </span>
+                    </span>
+                  </td>
                   <td>
                     <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
                       @if (b.status === 'pending') {

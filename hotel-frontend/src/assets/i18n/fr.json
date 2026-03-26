@@ -6,6 +6,7 @@
     "hotel": "Hôtel",
     "restaurant": "Restaurant",
     "booking": "Réserver",
+    "book": "Réserver",
     "login": "Connexion",
     "signup": "Inscription",
     "admin": "Admin",
@@ -99,7 +100,29 @@
     "next": "Suivant",
     "back": "Retour",
     "nightsCount": "nuit|nuits",
-    "guestsCount": "hôte|hôtes"
+    "guestsCount": "hôte|hôtes",
+    "stepPayment": "Paiement",
+    "choosePayment": "Choisissez le mode de paiement",
+    "paymentSubtitle": "Sélectionnez comment payer votre réservation.",
+    "paypalDesc": "Payez en toute sécurité via votre compte PayPal.",
+    "bankTransfer": "Virement Bancaire",
+    "ibanDesc": "Transférez les fonds directement sur notre compte dans les 48 heures.",
+    "card": "Carte de Crédit / Débit",
+    "cardDesc": "Paiement sécurisé par carte via Stripe.",
+    "payAtHotel": "Payer à l'Hôtel",
+    "payAtHotelDesc": "Aucun paiement en ligne requis — payez à l'arrivée.",
+    "bankDetails": "Détails du Virement",
+    "bankName": "Banque",
+    "accountHolder": "Titulaire du Compte",
+    "paymentMethod": "Mode de Paiement",
+    "payAtHotelInfo": "Votre réservation est confirmée. Le paiement sera effectué au check-in.",
+    "cardSecureInfo": "Vos coordonnées bancaires sont traitées en toute sécurité par Stripe. Nous ne stockons jamais les données de carte.",
+    "securePayment": "Paiement Sécurisé par Carte",
+    "stripeInfo": "Le paiement est chiffré et traité par Stripe.",
+    "cardDetails": "Coordonnées de la Carte",
+    "payNow": "Payer Maintenant",
+    "paymentSuccess": "Paiement Réussi !",
+    "paymentSuccessText": "Votre paiement a été traité. Merci !"
   },
   "restaurant": {
     "title": "Notre Restaurant",
@@ -151,6 +174,9 @@
     "hasAccount": "Déjà un compte ?",
     "forgotPassword": "Mot de passe oublié ?",
     "orContinue": "ou continuer avec",
+    "loginGoogle": "Continuer avec Google",
+    "loginFacebook": "Continuer avec Facebook",
+    "orEmail": "ou se connecter avec email",
     "errorLogin": "Email ou mot de passe invalide",
     "errorSignup": "Inscription échouée. Réessayez.",
     "errorPassMatch": "Les mots de passe ne correspondent pas"
@@ -171,7 +197,17 @@
       "bookings": "Réservations Hôtel",
       "restaurant": "Réservations Restaurant",
       "rooms": "Gestion Chambres",
-      "menu": "Gestion Menu"
+      "menu": "Gestion Menu",
+      "payments": "Paiements"
+    },
+    "records": "Enregistrements",
+    "payment": {
+      "all": "Tous",
+      "pending": "En Attente",
+      "paid": "Payé",
+      "failed": "Échoué",
+      "method": "Méthode",
+      "status": "Paiement"
     },
     "status": {
       "pending": "En Attente",
@@ -241,6 +277,11 @@
     "rights": "© 2026 Hôtel Brilant. Tous droits réservés.",
     "privacy": "Politique de Confidentialité",
     "terms": "Conditions Générales"
+  },
+  "chatbot": {
+    "online": "En ligne",
+    "welcome": "Bonjour ! Je suis l'Assistant Brilant. Comment puis-je vous aider aujourd'hui ?",
+    "placeholder": "Écrivez un message..."
   },
   "common": {
     "loading": "Chargement...",

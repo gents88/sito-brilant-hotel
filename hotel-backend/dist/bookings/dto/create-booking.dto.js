@@ -50,4 +50,9 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateBookingDto.prototype, "specialRequests", void 0);
+__decorate([
+    (0, class_validator_1.IsEnum)(['paypal', 'iban', 'card', 'hotel']),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateBookingDto.prototype, "paymentMethod", void 0);
 //# sourceMappingURL=create-booking.dto.js.map

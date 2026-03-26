@@ -70,7 +70,7 @@ import { NgClass } from '@angular/common';
 
           <li class="lang-dropdown">
             <button class="lang-dropdown-btn" (click)="langOpen.set(!langOpen())">
-              <i class="fas fa-globe"></i>
+              <span>{{ currentLangFlag }}</span>
               <span>{{ currentLang.toUpperCase() }}</span>
               <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
             </button>
@@ -79,7 +79,7 @@ import { NgClass } from '@angular/common';
                 <a href="#"
                    [ngClass]="{ active: currentLang === lang.code }"
                    (click)="$event.preventDefault(); switchLang(lang.code); langOpen.set(false)">
-                  {{ lang.label }}
+                  <span style="margin-right:6px">{{ lang.flag }}</span>{{ lang.label }}
                 </a>
               }
             </div>
@@ -110,14 +110,15 @@ export class NavbarComponent {
   langOpen = signal(false);
 
   langs = [
-    { code: 'it', label: 'Italiano'  },
-    { code: 'en', label: 'English'   },
-    { code: 'es', label: 'Español'   },
-    { code: 'fr', label: 'Français'  },
-    { code: 'sq', label: 'Shqip'     },
+    { code: 'it', label: 'Italiano', flag: '🇮🇹' },
+    { code: 'en', label: 'English',  flag: '🇬🇧' },
+    { code: 'es', label: 'Español',  flag: '🇪🇸' },
+    { code: 'fr', label: 'Français', flag: '🇫🇷' },
+    { code: 'sq', label: 'Shqip',    flag: '🇦🇱' },
   ];
 
   get currentLang() { return this.translate.currentLang || 'it'; }
+  get currentLangFlag() { return this.langs.find(l => l.code === this.currentLang)?.flag ?? '🌐'; }
   isHome() { return this.router.url === '/'; }
 
   @HostListener('window:scroll')

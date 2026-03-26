@@ -43,6 +43,15 @@ export class Booking {
 
   @Prop()
   adminNotes: string;
+
+  @Prop({ enum: ['paypal', 'iban', 'card', 'hotel'], default: 'hotel' })
+  paymentMethod: string;
+
+  @Prop({ enum: ['pending', 'paid', 'failed'], default: 'pending' })
+  paymentStatus: string;
+
+  @Prop({ type: Object, default: {} })
+  paymentDetails: Record<string, any>;
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);

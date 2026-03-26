@@ -19,6 +19,7 @@ const menu_module_1 = require("./menu/menu.module");
 const analytics_module_1 = require("./analytics/analytics.module");
 const ai_module_1 = require("./ai/ai.module");
 const upload_module_1 = require("./upload/upload.module");
+const payments_module_1 = require("./payments/payments.module");
 const analytics_middleware_1 = require("./common/middleware/analytics.middleware");
 let AppModule = class AppModule {
     configure(consumer) {
@@ -44,6 +45,7 @@ exports.AppModule = AppModule = __decorate([
             analytics_module_1.AnalyticsModule,
             ai_module_1.AiModule,
             upload_module_1.UploadModule,
+            payments_module_1.PaymentsModule,
         ],
     })
 ], AppModule);

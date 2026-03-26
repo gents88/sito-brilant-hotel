@@ -7,6 +7,7 @@ import {
   IsEmail,
   IsOptional,
   IsMongoId,
+  IsEnum,
 } from 'class-validator';
 
 export class CreateBookingDto {
@@ -37,4 +38,8 @@ export class CreateBookingDto {
   @IsString()
   @IsOptional()
   specialRequests?: string;
+
+  @IsEnum(['paypal', 'iban', 'card', 'hotel'])
+  @IsOptional()
+  paymentMethod?: string;
 }
