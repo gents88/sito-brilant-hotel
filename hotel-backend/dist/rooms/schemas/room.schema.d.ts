@@ -11,6 +11,7 @@ export declare class Room {
     isAvailable: boolean;
     roomNumber: number;
     rating: number;
+    isActive: boolean;
 }
 export declare const RoomSchema: import("mongoose").Schema<Room, import("mongoose").Model<Room, any, any, any, Document<unknown, any, Room, any, {}> & Room & {
     _id: import("mongoose").Types.ObjectId;

@@ -40,6 +40,9 @@ export class Booking {
 
   @Prop()
   adminResponse: string;
+
+  @Prop()
+  adminNotes: string;
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);

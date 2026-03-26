@@ -12,6 +12,15 @@ export declare class MenuController {
     }> & {
         __v: number;
     }, {}, import("./schemas/menu-item.schema").MenuItemDocument, "find", {}>;
+    findAllAdmin(): import("mongoose").Query<(import("mongoose").Document<unknown, {}, import("./schemas/menu-item.schema").MenuItemDocument, {}, {}> & import("./schemas/menu-item.schema").MenuItem & import("mongoose").Document<import("mongoose").Types.ObjectId, any, any, Record<string, any>, {}> & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    })[], import("mongoose").Document<unknown, {}, import("./schemas/menu-item.schema").MenuItemDocument, {}, {}> & import("./schemas/menu-item.schema").MenuItem & import("mongoose").Document<import("mongoose").Types.ObjectId, any, any, Record<string, any>, {}> & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }, {}, import("./schemas/menu-item.schema").MenuItemDocument, "find", {}>;
     create(dto: CreateMenuItemDto): Promise<import("mongoose").Document<unknown, {}, import("./schemas/menu-item.schema").MenuItemDocument, {}, {}> & import("./schemas/menu-item.schema").MenuItem & import("mongoose").Document<import("mongoose").Types.ObjectId, any, any, Record<string, any>, {}> & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {

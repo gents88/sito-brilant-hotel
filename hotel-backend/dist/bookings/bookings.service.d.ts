@@ -39,4 +39,9 @@ export declare class BookingsService {
     }> & {
         __v: number;
     }>;
+    updateNotes(id: string, adminNotes: string): Promise<import("mongoose").Document<unknown, {}, BookingDocument, {}, {}> & Booking & import("mongoose").Document<import("mongoose").Types.ObjectId, any, any, Record<string, any>, {}> & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }>;
 }

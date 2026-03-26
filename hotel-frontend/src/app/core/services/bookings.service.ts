@@ -37,4 +37,8 @@ export class BookingsService {
   respond(id: string, adminResponse: string) {
     return this.http.patch<Booking>(`${this.base}/${id}/respond`, { adminResponse });
   }
+
+  updateNotes(id: string, adminNotes: string) {
+    return this.http.patch<Booking>(`${this.base}/${id}/notes`, { adminNotes });
+  }
 }

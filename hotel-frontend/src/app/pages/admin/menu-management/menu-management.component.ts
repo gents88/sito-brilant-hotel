@@ -3,6 +3,7 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { SlicePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MenuService } from '../../../core/services/menu.service';
+import { UploadService } from '../../../core/services/upload.service';
 import { MenuItem } from '../../../shared/models/models';
 
 @Component({
@@ -35,10 +36,17 @@ import { MenuItem } from '../../../shared/models/models';
             </tr></thead>
             <tbody>
               @for (item of items(); track item._id) {
-                <tr>
+                <tr [style.opacity]="item.isAvailable ? '1' : '0.55'">
                   <td>
-                    <strong>{{ item.name }}</strong><br>
-                    <span style="font-size:0.8rem;color:var(--text-secondary)">{{ item.description | slice:0:60 }}</span>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                      @if (item.image) {
+                        <img [src]="item.image" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+                      }
+                      <div>
+                        <strong>{{ item.name }}</strong><br>
+                        <span style="font-size:0.8rem;color:var(--text-secondary)">{{ item.description | slice:0:60 }}</span>
+                      </div>
+                    </div>
                   </td>
                   <td>{{ item.category }}</td>
                   <td>&euro;{{ item.price }}</td>
@@ -47,9 +55,10 @@ import { MenuItem } from '../../../shared/models/models';
                     @if (item.isVegan)      { <span class="badge" style="background:#2ecc71;color:white;">VEGAN</span> }
                   </td>
                   <td>
-                    <span class="badge" [class]="item.isAvailable ? 'badge-confirmed' : 'badge-cancelled'">
-                      {{ item.isAvailable ? 'Available' : 'Unavailable' }}
-                    </span>
+                    <button class="btn btn-sm" [class]="item.isAvailable ? 'btn-success' : 'btn-outline'"
+                            (click)="toggleAvailability(item)" title="Toggle availability">
+                      {{ item.isAvailable ? 'Available' : 'Hidden' }}
+                    </button>
                   </td>
                   <td>
                     <div style="display:flex;gap:0.3rem;">
@@ -72,7 +81,7 @@ import { MenuItem } from '../../../shared/models/models';
     <!-- Modal -->
     @if (showModal()) {
       <div class="modal-overlay" (click)="closeModal()">
-        <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-content" (click)="$event.stopPropagation()" style="max-width:560px;">
           <div class="modal-header">
             <h3>{{ editingId() ? 'Edit Item' : 'Add Item' }}</h3>
             <button class="btn btn-sm btn-outline" (click)="closeModal()">
@@ -115,9 +124,37 @@ import { MenuItem } from '../../../shared/models/models';
               <label class="form-label">Description</label>
               <textarea formControlName="description" class="form-control" rows="2"></textarea>
             </div>
+
+            <!-- Image section -->
+            <div class="form-group">
+              <label class="form-label">Image</label>
+              @if (currentImage()) {
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                  <img [src]="currentImage()" alt="Menu item" style="width:64px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--border);">
+                  <button type="button" class="btn btn-sm btn-outline" (click)="currentImage.set('')">Remove</button>
+                </div>
+              }
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">
+                  <i class="fas fa-upload"></i> Upload
+                  <input type="file" accept="image/*" style="display:none;" (change)="onFileSelect($event)">
+                </label>
+                @if (uploading()) {
+                  <span style="font-size:0.8rem;"><i class="fas fa-spinner fa-spin"></i> Uploading…</span>
+                }
+                <span style="font-size:0.8rem;color:var(--text-secondary);">or</span>
+                <input formControlName="imageUrl" class="form-control" type="text" placeholder="Paste image URL…" style="flex:1;min-width:160px;">
+                <button type="button" class="btn btn-sm btn-outline" (click)="setImageUrl()" [disabled]="!form.value.imageUrl">Set URL</button>
+              </div>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+              <input formControlName="isAvailable" type="checkbox"> Available on menu
+            </label>
+
             <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
               <button type="button" class="btn btn-outline" (click)="closeModal()">Cancel</button>
-              <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving()">
+              <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving() || uploading()">
                 @if (saving()) { <i class="fas fa-spinner fa-spin"></i> } @else { <i class="fas fa-save"></i> }
                 Save
               </button>
@@ -129,14 +166,17 @@ import { MenuItem } from '../../../shared/models/models';
   `,
 })
 export class MenuManagementComponent implements OnInit {
-  private service = inject(MenuService);
-  private fb      = inject(FormBuilder);
+  private service       = inject(MenuService);
+  private uploadService = inject(UploadService);
+  private fb            = inject(FormBuilder);
 
-  loading   = signal(true);
-  items     = signal<MenuItem[]>([]);
-  showModal = signal(false);
-  editingId = signal('');
-  saving    = signal(false);
+  loading      = signal(true);
+  items        = signal<MenuItem[]>([]);
+  showModal    = signal(false);
+  editingId    = signal('');
+  saving       = signal(false);
+  uploading    = signal(false);
+  currentImage = signal('');
 
   form = this.fb.group({
     name:         ['', Validators.required],
@@ -145,12 +185,14 @@ export class MenuManagementComponent implements OnInit {
     description:  [''],
     isVegetarian: [false],
     isVegan:      [false],
+    isAvailable:  [true],
+    imageUrl:     [''],
   });
 
   ngOnInit() { this.load(); }
 
   load() {
-    this.service.getAll().subscribe({
+    this.service.getAllAdmin().subscribe({
       next: (data: any) => {
         this.items.set(Array.isArray(data) ? data : (data?.data ?? []));
         this.loading.set(false);
@@ -162,26 +204,53 @@ export class MenuManagementComponent implements OnInit {
   openModal(item?: MenuItem) {
     if (item) {
       this.editingId.set(item._id);
+      this.currentImage.set(item.image ?? '');
       this.form.patchValue({
         name: item.name, category: item.category, price: item.price,
         description: item.description, isVegetarian: item.isVegetarian, isVegan: item.isVegan,
+        isAvailable: item.isAvailable, imageUrl: '',
       });
     } else {
       this.editingId.set('');
-      this.form.reset({ category: 'primo', price: 12, isVegetarian: false, isVegan: false });
+      this.currentImage.set('');
+      this.form.reset({ category: 'primo', price: 12, isVegetarian: false, isVegan: false, isAvailable: true });
     }
     this.showModal.set(true);
   }
 
   closeModal() { this.showModal.set(false); }
 
+  onFileSelect(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    this.uploading.set(true);
+    this.uploadService.uploadImage(file).subscribe({
+      next: (res) => { this.currentImage.set(res.url); this.uploading.set(false); input.value = ''; },
+      error: () => this.uploading.set(false),
+    });
+  }
+
+  setImageUrl() {
+    const url = this.form.value.imageUrl?.trim();
+    if (url) { this.currentImage.set(url); this.form.patchValue({ imageUrl: '' }); }
+  }
+
+  toggleAvailability(item: MenuItem) {
+    this.service.update(item._id, { isAvailable: !item.isAvailable }).subscribe(() => {
+      this.items.update(list => list.map(x => x._id === item._id ? { ...x, isAvailable: !item.isAvailable } : x));
+    });
+  }
+
   save() {
     if (this.form.invalid) return;
     this.saving.set(true);
-    const v   = this.form.value;
+    const v = this.form.value;
     const payload: Partial<MenuItem> = {
       name: v.name!, category: v.category as any, price: v.price!,
       description: v.description!, isVegetarian: !!v.isVegetarian, isVegan: !!v.isVegan,
+      isAvailable: !!v.isAvailable,
+      ...(this.currentImage() ? { image: this.currentImage() } : {}),
     };
     const obs = this.editingId()
       ? this.service.update(this.editingId(), payload)

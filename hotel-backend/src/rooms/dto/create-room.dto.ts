@@ -46,4 +46,8 @@ export class CreateRoomDto {
   @IsNumber()
   @IsOptional()
   roomNumber?: number;
+
+  @IsBoolean()
+  @IsOptional()
+  isActive?: boolean;
 }

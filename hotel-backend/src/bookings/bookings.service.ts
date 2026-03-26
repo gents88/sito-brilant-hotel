@@ -77,4 +77,14 @@ export class BookingsService {
     if (!booking) throw new NotFoundException('Booking not found');
     return booking;
   }
+
+  async updateNotes(id: string, adminNotes: string) {
+    const booking = await this.bookingModel.findByIdAndUpdate(
+      id,
+      { adminNotes },
+      { new: true },
+    );
+    if (!booking) throw new NotFoundException('Booking not found');
+    return booking;
+  }
 }

@@ -19,6 +19,7 @@ export interface Room {
   amenities: string[];
   images: string[];
   isAvailable: boolean;
+  isActive: boolean;
   roomNumber: number;
   rating: number;
   createdAt: string;
@@ -40,6 +41,7 @@ export interface Booking {
   status: 'pending' | 'confirmed' | 'rejected' | 'cancelled';
   specialRequests?: string;
   adminResponse?: string;
+  adminNotes?: string;
   createdAt: string;
 }
 

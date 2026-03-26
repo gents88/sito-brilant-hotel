@@ -9,6 +9,7 @@ import { RestaurantModule } from './restaurant/restaurant.module';
 import { MenuModule } from './menu/menu.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { AiModule } from './ai/ai.module';
+import { UploadModule } from './upload/upload.module';
 import { AnalyticsMiddleware } from './common/middleware/analytics.middleware';
 
 @Module({
@@ -27,6 +28,7 @@ import { AnalyticsMiddleware } from './common/middleware/analytics.middleware';
     MenuModule,
     AnalyticsModule,
     AiModule,
+    UploadModule,
   ],
 })
 export class AppModule implements NestModule {

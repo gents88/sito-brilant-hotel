@@ -13,6 +13,10 @@ export class RoomsService {
     return this.http.get<Room[]>(this.base);
   }
 
+  getAllAdmin() {
+    return this.http.get<Room[]>(`${this.base}/admin/all`);
+  }
+
   getOne(id: string) {
     return this.http.get<Room>(`${this.base}/${id}`);
   }

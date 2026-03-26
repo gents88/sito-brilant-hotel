@@ -9,6 +9,10 @@ export class RoomsService {
   constructor(@InjectModel(Room.name) private roomModel: Model<RoomDocument>) {}
 
   findAll() {
+    return this.roomModel.find({ isActive: { $ne: false } }).sort({ createdAt: -1 });
+  }
+
+  findAllAdmin() {
     return this.roomModel.find().sort({ createdAt: -1 });
   }
 

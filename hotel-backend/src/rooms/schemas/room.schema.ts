@@ -37,6 +37,9 @@ export class Room {
 
   @Prop({ default: 0, min: 0, max: 5 })
   rating: number;
+
+  @Prop({ default: true })
+  isActive: boolean;
 }
 
 export const RoomSchema = SchemaFactory.createForClass(Room);

@@ -26,6 +26,9 @@ let MenuController = class MenuController {
     findAll() {
         return this.menuService.findAll();
     }
+    findAllAdmin() {
+        return this.menuService.findAllAdmin();
+    }
     create(dto) {
         return this.menuService.create(dto);
     }
@@ -43,6 +46,14 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], MenuController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('admin/all'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(roles_decorator_1.Role.ADMIN),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], MenuController.prototype, "findAllAdmin", null);
 __decorate([
     (0, common_1.Post)(),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),

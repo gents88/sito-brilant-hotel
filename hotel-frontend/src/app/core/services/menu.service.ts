@@ -13,6 +13,10 @@ export class MenuService {
     return this.http.get<MenuItem[]>(this.base);
   }
 
+  getAllAdmin() {
+    return this.http.get<MenuItem[]>(`${this.base}/admin/all`);
+  }
+
   create(data: Partial<MenuItem>) {
     return this.http.post<MenuItem>(this.base, data);
   }

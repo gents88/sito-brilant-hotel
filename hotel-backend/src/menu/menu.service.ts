@@ -12,6 +12,10 @@ export class MenuService {
     return this.menuModel.find({ isAvailable: true }).sort({ category: 1 });
   }
 
+  findAllAdmin() {
+    return this.menuModel.find().sort({ category: 1 });
+  }
+
   async create(dto: CreateMenuItemDto) {
     return this.menuModel.create(dto);
   }

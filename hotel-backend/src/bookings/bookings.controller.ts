@@ -49,4 +49,11 @@ export class BookingsController {
   respond(@Param('id') id: string, @Body('adminResponse') adminResponse: string) {
     return this.bookingsService.respond(id, adminResponse);
   }
+
+  @Patch(':id/notes')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  updateNotes(@Param('id') id: string, @Body('adminNotes') adminNotes: string) {
+    return this.bookingsService.updateNotes(id, adminNotes);
+  }
 }

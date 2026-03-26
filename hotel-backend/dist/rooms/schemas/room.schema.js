@@ -57,6 +57,10 @@ __decorate([
     (0, mongoose_1.Prop)({ default: 0, min: 0, max: 5 }),
     __metadata("design:type", Number)
 ], Room.prototype, "rating", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: true }),
+    __metadata("design:type", Boolean)
+], Room.prototype, "isActive", void 0);
 exports.Room = Room = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Room);

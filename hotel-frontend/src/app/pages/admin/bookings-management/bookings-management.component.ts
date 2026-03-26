@@ -58,10 +58,11 @@ import { Booking } from '../../../shared/models/models';
                           <i class="fas fa-times"></i>
                         </button>
                       }
+                      <!-- Admin response to guest -->
                       @if (respondId() === b._id) {
                         <div style="display:flex;gap:0.3rem;align-items:center;">
                           <input #responseInput type="text" class="form-control" style="width:160px;padding:0.3rem 0.5rem;font-size:0.8rem;"
-                                 placeholder="Response..." [value]="responseText()">
+                                 placeholder="Response to guest..." [value]="responseText()">
                           <button class="btn btn-sm btn-primary" (click)="sendResponse(b._id, responseInput.value)">
                             <i class="fas fa-paper-plane"></i>
                           </button>
@@ -70,11 +71,34 @@ import { Booking } from '../../../shared/models/models';
                           </button>
                         </div>
                       } @else {
-                        <button class="btn btn-sm btn-outline" (click)="respondId.set(b._id); responseText.set(b.adminResponse || '')" title="Respond">
+                        <button class="btn btn-sm btn-outline" (click)="respondId.set(b._id); responseText.set(b.adminResponse || '')" title="Respond to guest">
                           <i class="fas fa-reply"></i>
                         </button>
                       }
+                      <!-- Admin internal notes -->
+                      @if (notesId() === b._id) {
+                        <div style="display:flex;gap:0.3rem;align-items:center;">
+                          <input #notesInput type="text" class="form-control" style="width:160px;padding:0.3rem 0.5rem;font-size:0.8rem;"
+                                 placeholder="Internal note..." [value]="notesText()">
+                          <button class="btn btn-sm btn-primary" (click)="saveNotes(b._id, notesInput.value)">
+                            <i class="fas fa-save"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline" (click)="notesId.set('')">
+                            <i class="fas fa-times"></i>
+                          </button>
+                        </div>
+                      } @else {
+                        <button class="btn btn-sm btn-outline" [class.btn-warning]="!!b.adminNotes"
+                                (click)="notesId.set(b._id); notesText.set(b.adminNotes || '')" title="Internal notes">
+                          <i class="fas fa-sticky-note"></i>
+                        </button>
+                      }
                     </div>
+                    @if (b.adminNotes && notesId() !== b._id) {
+                      <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.25rem;max-width:200px;">
+                        <i class="fas fa-sticky-note"></i> {{ b.adminNotes }}
+                      </div>
+                    }
                   </td>
                 </tr>
               }
@@ -92,6 +116,8 @@ export class BookingsManagementComponent implements OnInit {
   bookings     = signal<Booking[]>([]);
   respondId    = signal('');
   responseText = signal('');
+  notesId      = signal('');
+  notesText    = signal('');
 
   ngOnInit() {
     this.load();
@@ -123,6 +149,13 @@ export class BookingsManagementComponent implements OnInit {
     this.service.respond(id, text).subscribe(() => {
       this.respondId.set('');
       this.load();
+    });
+  }
+
+  saveNotes(id: string, notes: string) {
+    this.service.updateNotes(id, notes).subscribe(() => {
+      this.notesId.set('');
+      this.bookings.update(list => list.map(x => x._id === id ? { ...x, adminNotes: notes } : x));
     });
   }
 }

@@ -58,4 +58,9 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Number)
 ], CreateRoomDto.prototype, "roomNumber", void 0);
+__decorate([
+    (0, class_validator_1.IsBoolean)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Boolean)
+], CreateRoomDto.prototype, "isActive", void 0);
 //# sourceMappingURL=create-room.dto.js.map

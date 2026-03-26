@@ -22,6 +22,9 @@ let RoomsService = class RoomsService {
         this.roomModel = roomModel;
     }
     findAll() {
+        return this.roomModel.find({ isActive: { $ne: false } }).sort({ createdAt: -1 });
+    }
+    findAllAdmin() {
         return this.roomModel.find().sort({ createdAt: -1 });
     }
     async findOne(id) {

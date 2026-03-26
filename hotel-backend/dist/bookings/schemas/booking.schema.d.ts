@@ -13,6 +13,7 @@ export declare class Booking {
     status: string;
     specialRequests: string;
     adminResponse: string;
+    adminNotes: string;
 }
 export declare const BookingSchema: MongooseSchema<Booking, import("mongoose").Model<Booking, any, any, any, Document<unknown, any, Booking, any, {}> & Booking & {
     _id: import("mongoose").Types.ObjectId;

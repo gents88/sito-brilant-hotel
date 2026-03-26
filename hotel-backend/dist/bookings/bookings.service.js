@@ -71,6 +71,12 @@ let BookingsService = class BookingsService {
             throw new common_1.NotFoundException('Booking not found');
         return booking;
     }
+    async updateNotes(id, adminNotes) {
+        const booking = await this.bookingModel.findByIdAndUpdate(id, { adminNotes }, { new: true });
+        if (!booking)
+            throw new common_1.NotFoundException('Booking not found');
+        return booking;
+    }
 };
 exports.BookingsService = BookingsService;
 exports.BookingsService = BookingsService = __decorate([

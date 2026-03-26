@@ -8,4 +8,5 @@ export declare class CreateRoomDto {
     images?: string[];
     isAvailable?: boolean;
     roomNumber?: number;
+    isActive?: boolean;
 }

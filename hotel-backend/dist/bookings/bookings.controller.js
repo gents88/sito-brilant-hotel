@@ -38,6 +38,9 @@ let BookingsController = class BookingsController {
     respond(id, adminResponse) {
         return this.bookingsService.respond(id, adminResponse);
     }
+    updateNotes(id, adminNotes) {
+        return this.bookingsService.updateNotes(id, adminNotes);
+    }
 };
 exports.BookingsController = BookingsController;
 __decorate([
@@ -83,6 +86,16 @@ __decorate([
     __metadata("design:paramtypes", [String, String]),
     __metadata("design:returntype", void 0)
 ], BookingsController.prototype, "respond", null);
+__decorate([
+    (0, common_1.Patch)(':id/notes'),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(roles_decorator_1.Role.ADMIN),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)('adminNotes')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], BookingsController.prototype, "updateNotes", null);
 exports.BookingsController = BookingsController = __decorate([
     (0, common_1.Controller)('bookings'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),

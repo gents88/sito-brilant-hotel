@@ -18,6 +18,7 @@ const restaurant_module_1 = require("./restaurant/restaurant.module");
 const menu_module_1 = require("./menu/menu.module");
 const analytics_module_1 = require("./analytics/analytics.module");
 const ai_module_1 = require("./ai/ai.module");
+const upload_module_1 = require("./upload/upload.module");
 const analytics_middleware_1 = require("./common/middleware/analytics.middleware");
 let AppModule = class AppModule {
     configure(consumer) {
@@ -42,6 +43,7 @@ exports.AppModule = AppModule = __decorate([
             menu_module_1.MenuModule,
             analytics_module_1.AnalyticsModule,
             ai_module_1.AiModule,
+            upload_module_1.UploadModule,
         ],
     })
 ], AppModule);
