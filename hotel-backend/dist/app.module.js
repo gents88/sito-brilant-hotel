@@ -10,6 +10,8 @@ exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
+const mongoose_2 = require("mongoose");
+const mongodb_memory_server_1 = require("mongodb-memory-server");
 const auth_module_1 = require("./auth/auth.module");
 const users_module_1 = require("./users/users.module");
 const rooms_module_1 = require("./rooms/rooms.module");
@@ -21,6 +23,36 @@ const ai_module_1 = require("./ai/ai.module");
 const upload_module_1 = require("./upload/upload.module");
 const payments_module_1 = require("./payments/payments.module");
 const analytics_middleware_1 = require("./common/middleware/analytics.middleware");
+let memoryServer = null;
+async function startInMemoryMongo() {
+    if (!memoryServer) {
+        memoryServer = await mongodb_memory_server_1.MongoMemoryServer.create({
+            binary: { version: '6.0.14' },
+            instance: { dbName: 'hotel-brilant' },
+        });
+        console.log(`Using in-memory MongoDB at ${memoryServer.getUri()}`);
+    }
+    return memoryServer.getUri();
+}
+async function getMongoUri() {
+    const configuredUri = process.env.MONGODB_URI;
+    if (!configuredUri) {
+        return startInMemoryMongo();
+    }
+    try {
+        const connection = await mongoose_2.default.createConnection(configuredUri, {
+            serverSelectionTimeoutMS: 2000,
+            connectTimeoutMS: 2000,
+        }).asPromise();
+        await connection.close();
+        console.log(`Connected to MongoDB at ${configuredUri}`);
+        return configuredUri;
+    }
+    catch (error) {
+        console.warn(`Unable to connect to configured MongoDB URI (${configuredUri}). Falling back to in-memory MongoDB.`, error instanceof Error ? error.message : error);
+        return startInMemoryMongo();
+    }
+}
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(analytics_middleware_1.AnalyticsMiddleware).forRoutes('*');
@@ -32,8 +64,8 @@ exports.AppModule = AppModule = __decorate([
         imports: [
             config_1.ConfigModule.forRoot({ isGlobal: true }),
             mongoose_1.MongooseModule.forRootAsync({
-                useFactory: () => ({
-                    uri: process.env.MONGODB_URI || 'mongodb://localhost:27017/hotel-brilant',
+                useFactory: async () => ({
+                    uri: await getMongoUri(),
                 }),
             }),
             auth_module_1.AuthModule,

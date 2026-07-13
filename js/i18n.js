@@ -5,7 +5,7 @@
 const i18n = {
     translations: {},
     currentLang: 'it',
-    supportedLangs: ['it', 'en', 'es', 'fr', 'sq'],
+    supportedLangs: ['it', 'en', 'es', 'fr', 'sq', 'sr', 'uk', 'pl', 'de'],
     
     async init() {
         const saved = localStorage.getItem('hotel_brilant_lang');

@@ -115,6 +115,10 @@ export class NavbarComponent {
     { code: 'es', label: 'Español',  flag: '🇪🇸' },
     { code: 'fr', label: 'Français', flag: '🇫🇷' },
     { code: 'sq', label: 'Shqip',    flag: '🇦🇱' },
+    { code: 'sr', label: 'Srpski',   flag: '🇷🇸' },
+    { code: 'uk', label: 'Українська', flag: '🇺🇦' },
+    { code: 'pl', label: 'Polski',   flag: '🇵🇱' },
+    { code: 'de', label: 'Deutsch',  flag: '🇩🇪' },
   ];
 
   get currentLang() { return this.translate.currentLang || 'it'; }
