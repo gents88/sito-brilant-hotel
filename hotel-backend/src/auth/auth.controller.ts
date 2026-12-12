@@ -59,8 +59,8 @@ export class AuthController {
 
   @Get('google/callback')
   @UseGuards(AuthGuard('google'))
-  googleCallback(@Request() req, @Res() res: Response) {
-    const code = this.authService.createLoginCode(this.authService.generateToken(req.user));
+  async googleCallback(@Request() req, @Res() res: Response) {
+    const code = await this.authService.createLoginCode(this.authService.generateToken(req.user));
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:4200';
     res.redirect(`${frontendUrl}/auth/callback?code=${code}`);
   }
@@ -75,8 +75,8 @@ export class AuthController {
 
   @Get('facebook/callback')
   @UseGuards(AuthGuard('facebook'))
-  facebookCallback(@Request() req, @Res() res: Response) {
-    const code = this.authService.createLoginCode(this.authService.generateToken(req.user));
+  async facebookCallback(@Request() req, @Res() res: Response) {
+    const code = await this.authService.createLoginCode(this.authService.generateToken(req.user));
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:4200';
     res.redirect(`${frontendUrl}/auth/callback?code=${code}`);
   }

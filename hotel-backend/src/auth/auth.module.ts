@@ -9,6 +9,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { GoogleStrategy } from './strategies/google.strategy';
 import { FacebookStrategy } from './strategies/facebook.strategy';
 import { User, UserSchema } from '../users/schemas/user.schema';
+import { LoginCode, LoginCodeSchema } from './schemas/login-code.schema';
 import { getJwtSecret } from './jwt-secret';
 
 @Module({
@@ -22,7 +23,10 @@ import { getJwtSecret } from './jwt-secret';
       }),
       inject: [ConfigService],
     }),
-    MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
+    MongooseModule.forFeature([
+      { name: User.name, schema: UserSchema },
+      { name: LoginCode.name, schema: LoginCodeSchema },
+    ]),
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, GoogleStrategy, FacebookStrategy],

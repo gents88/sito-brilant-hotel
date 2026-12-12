@@ -10,6 +10,7 @@ import { Model } from 'mongoose';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { User, UserDocument } from '../users/schemas/user.schema';
+import { LoginCode } from './schemas/login-code.schema';
 import { SignupDto } from './dto/signup.dto';
 import { LoginDto } from './dto/login.dto';
 
@@ -18,15 +19,9 @@ const LOGIN_CODE_TTL_MS = 60_000;
 
 @Injectable()
 export class AuthService {
-  /**
-   * Codici monouso per il login social: il token JWT non passa più nell'URL.
-   * La memoria è del singolo processo: con più istanze del backend serve uno
-   * store condiviso (es. Redis).
-   */
-  private loginCodes = new Map<string, { token: string; expiresAt: number }>();
-
   constructor(
     @InjectModel(User.name) private userModel: Model<UserDocument>,
+    @InjectModel(LoginCode.name) private loginCodeModel: Model<LoginCode>,
     private jwtService: JwtService,
   ) {}
 
@@ -111,29 +106,20 @@ export class AuthService {
     return user;
   }
 
-  /** Crea un codice monouso da scambiare con il token (POST /auth/exchange). */
-  createLoginCode(token: string): string {
-    this.purgeExpiredCodes();
+  /** Crea un codice monouso da scambiare con il token (POST /auth/exchange). Salvato su MongoDB, valido per tutte le istanze. */
+  async createLoginCode(token: string): Promise<string> {
     const code = randomBytes(32).toString('hex');
-    this.loginCodes.set(code, { token, expiresAt: Date.now() + LOGIN_CODE_TTL_MS });
+    await this.loginCodeModel.create({ code, token, expiresAt: new Date(Date.now() + LOGIN_CODE_TTL_MS) });
     return code;
   }
 
-  /** Restituisce il token una sola volta; poi il codice non vale più. */
-  consumeLoginCode(code: string): { token: string } {
-    const entry = this.loginCodes.get(code);
-    this.loginCodes.delete(code);
-    if (!entry || entry.expiresAt < Date.now()) {
+  /** Restituisce il token una sola volta (cancellazione atomica); poi il codice non vale più. */
+  async consumeLoginCode(code: string): Promise<{ token: string }> {
+    const entry = await this.loginCodeModel.findOneAndDelete({ code }).lean();
+    if (!entry || entry.expiresAt.getTime() < Date.now()) {
       throw new UnauthorizedException('Invalid or expired code');
     }
     return { token: entry.token };
-  }
-
-  private purgeExpiredCodes() {
-    const now = Date.now();
-    for (const [code, entry] of this.loginCodes) {
-      if (entry.expiresAt < now) this.loginCodes.delete(code);
-    }
   }
 
   generateToken(user: UserDocument): string {
