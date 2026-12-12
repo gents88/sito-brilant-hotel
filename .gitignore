@@ -21,3 +21,10 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Cache di Angular
+.angular/
+
+# Chiavi e certificati
+*.pem
+*.key
