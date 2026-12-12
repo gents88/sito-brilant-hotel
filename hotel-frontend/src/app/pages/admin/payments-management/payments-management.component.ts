@@ -1,5 +1,4 @@
 import { Component, OnInit, signal, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { PaymentsService } from '../../../core/services/payments.service';
 import { Booking } from '../../../shared/models/models';
@@ -7,7 +6,7 @@ import { Booking } from '../../../shared/models/models';
 @Component({
   selector: 'app-payments-management',
   standalone: true,
-  imports: [TranslateModule, DatePipe],
+  imports: [TranslateModule],
   template: `
     <h2 style="margin-bottom:1.5rem;"><i class="fas fa-credit-card"></i> {{ 'admin.tabs.payments' | translate }}</h2>
 
