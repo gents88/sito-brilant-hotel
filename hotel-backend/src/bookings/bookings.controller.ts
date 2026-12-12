@@ -32,8 +32,11 @@ export class BookingsController {
   }
 
   @Get('user/:id')
-  findByUser(@Param('id') id: string) {
-    return this.bookingsService.findByUser(id);
+  findByUser(@Param('id') id: string, @Request() req) {
+    // Un utente vede solo le proprie prenotazioni: :id viene ignorato.
+    // Solo un admin può chiedere quelle di un altro utente.
+    const targetId = req.user.role === 'admin' ? id : req.user._id.toString();
+    return this.bookingsService.findByUser(targetId);
   }
 
   @Patch(':id/status')
