@@ -115,7 +115,7 @@ import { DecimalPipe } from '@angular/common';
           </div>
         } @else {
           <form [formGroup]="form" (ngSubmit)="onSubmit()"
-                style="max-width:700px;margin:0 auto;background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow)">
+                style="max-width:700px;margin:0 auto;background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow)">
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">{{ 'restaurant.name' | translate }}</label>

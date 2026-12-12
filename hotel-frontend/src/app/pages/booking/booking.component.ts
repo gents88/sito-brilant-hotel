@@ -44,7 +44,7 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
 
         <!-- ── STEP 1: Dates + Room ── -->
         @if (step() === 1) {
-          <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+          <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
             <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;">
               <div class="form-group">
                 <label class="form-label">{{ 'booking.checkIn' | translate }} *</label>
@@ -113,7 +113,7 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
 
         <!-- ── STEP 2: Guest details ── -->
         @if (step() === 2) {
-          <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+          <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
             <h3 style="margin-bottom:1.5rem;">{{ 'booking.yourDetails' | translate }}</h3>
             <form [formGroup]="guestForm">
               <div class="form-row">
@@ -183,7 +183,7 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
 
         <!-- ── STEP 3: Payment method ── -->
         @if (step() === 3) {
-          <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+          <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
             <h3 style="margin-bottom:0.5rem;">{{ 'booking.choosePayment' | translate }}</h3>
             <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:0.9rem;">
               {{ 'booking.paymentSubtitle' | translate }}
@@ -295,7 +295,7 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
 
         <!-- ── STEP 4: Confirm ── -->
         @if (step() === 4 && !success()) {
-          <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+          <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
             <h3 style="margin-bottom:1.5rem;">{{ 'booking.summary' | translate }}</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
               <div>

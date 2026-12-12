@@ -15,7 +15,7 @@ import { environment } from '../../../../environments/environment';
 
     <section class="section">
       <div class="section-container" style="max-width:560px;">
-        <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
+        <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow);">
           <h3 style="margin-bottom:0.5rem;">{{ 'booking.securePayment' | translate }}</h3>
           <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.5rem;">
             <i class="fas fa-lock" style="color:var(--accent);"></i> {{ 'booking.stripeInfo' | translate }}

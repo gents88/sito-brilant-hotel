@@ -64,7 +64,7 @@ import { Room } from '../../../shared/models/models';
             </div>
 
             <!-- Right: Booking Sidebar -->
-            <div style="background:white;border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow-md);position:sticky;top:calc(var(--nav-height) + 1.5rem)">
+            <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:2rem;box-shadow:0 4px 20px var(--shadow-md);position:sticky;top:calc(var(--nav-height) + 1.5rem)">
               <h3 style="margin-bottom:0.5rem">{{ room()!.name }}</h3>
               <div class="room-card-meta" style="margin-bottom:1.5rem">
                 <span><i class="fas fa-user-friends"></i> {{ room()!.capacity }} {{ 'hotel.guests' | translate }}</span>

@@ -8,6 +8,8 @@
     --primary: #1a3a5c;
     --primary-light: #2a5a8c;
     --primary-dark: #0d2340;
+    --primary-solid-light: #2a5a8c;
+    --primary-solid: #1a3a5c; /* sfondi con testo bianco: resta scuro anche nel tema scuro */
     --secondary: #c8956c;
     --secondary-light: #dbb08e;
     --secondary-dark: #a67548;
@@ -67,6 +69,29 @@
     /* Layout */
     --max-width: 1200px;
     --nav-height: 80px;
+}
+
+/* Tema scuro: segue le preferenze del sistema. Cambiano solo le variabili. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --primary: #8fb6e3;
+        --primary-light: #a9c8ee;
+        --primary-dark: #0d2340;
+        --bg-primary: #14161c;
+        --bg-secondary: #1c1f27;
+        --bg-white: #1f232c;
+        --bg-card: #1f232c;
+        --text-primary: #e8e6e1;
+        --text-secondary: #b3b0a8;
+        --text-light: #a3a099;
+        --text-heading: #f3efe6;
+        --border: #343a47;
+        --border-light: #2a2f3a;
+        --shadow: rgba(0,0,0,0.4);
+        --shadow-md: rgba(0,0,0,0.5);
+        --shadow-lg: rgba(0,0,0,0.6);
+    }
 }
 
 /* Reset & Base */
@@ -177,7 +202,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 }
 
 .navbar.solid {
-    background: var(--primary);
+    background: var(--primary-solid);
 }
 
 .nav-container {
@@ -263,7 +288,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
     position: absolute;
     top: 100%;
     right: 0;
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-md);
     box-shadow: 0 8px 30px var(--shadow-lg);
     min-width: 200px;
@@ -308,7 +333,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
     position: absolute;
     top: 100%;
     right: 0;
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-md);
     box-shadow: 0 8px 30px var(--shadow-lg);
     min-width: 160px;
@@ -412,7 +437,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary {
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
 }
 
@@ -450,7 +475,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-outline:hover {
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
 }
 
@@ -541,7 +566,7 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: var(--radius-md);
     font-size: 0.95rem;
     transition: var(--transition-fast);
-    background: white;
+    background: var(--bg-white);
     color: var(--text-primary);
 }
 
@@ -669,7 +694,7 @@ select.form-control {
    Page Header (non-home pages)
    ============================================ */
 .page-header {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-solid) 100%);
     padding: 8rem 1.5rem 3rem;
     text-align: center;
     color: white;
@@ -738,7 +763,7 @@ select.form-control {
 .feature-card {
     text-align: center;
     padding: var(--space-2xl) var(--space-lg);
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     transition: var(--transition);
     box-shadow: 0 2px 15px var(--shadow);
@@ -752,7 +777,7 @@ select.form-control {
 .feature-icon {
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    background: linear-gradient(135deg, var(--primary-solid) 0%, var(--primary-solid-light) 100%);
     border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
@@ -776,7 +801,7 @@ select.form-control {
    Room Cards
    ============================================ */
 .room-card {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: 0 2px 15px var(--shadow);
@@ -906,7 +931,7 @@ select.form-control {
    ============================================ */
 .menu-card {
     display: flex;
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: 0 2px 10px var(--shadow);
@@ -986,7 +1011,7 @@ select.form-control {
     font-weight: 500;
     border: 2px solid var(--border);
     color: var(--text-secondary);
-    background: white;
+    background: var(--bg-white);
     transition: var(--transition-fast);
     cursor: pointer;
 }
@@ -997,7 +1022,7 @@ select.form-control {
 }
 
 .category-tab.active {
-    background: var(--primary);
+    background: var(--primary-solid);
     border-color: var(--primary);
     color: white;
 }
@@ -1048,7 +1073,7 @@ select.form-control {
 }
 
 .booking-step.active .booking-step-num {
-    background: var(--primary);
+    background: var(--primary-solid);
     color: white;
 }
 
@@ -1069,7 +1094,7 @@ select.form-control {
    Testimonials
    ============================================ */
 .testimonial-card {
-    background: white;
+    background: var(--bg-white);
     padding: var(--space-2xl);
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 15px var(--shadow);
@@ -1111,7 +1136,7 @@ select.form-control {
    CTA Section
    ============================================ */
 .cta-section {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-solid) 100%);
     padding: var(--space-4xl) var(--space-xl);
     text-align: center;
     color: white;
@@ -1229,7 +1254,7 @@ select.form-control {
 }
 
 .stat-card {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
     display: flex;
@@ -1270,7 +1295,7 @@ select.form-control {
 
 /* Admin Tables */
 .admin-table-wrapper {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 10px var(--shadow);
     overflow: hidden;
@@ -1334,7 +1359,7 @@ select.form-control {
 
 /* Chart containers */
 .chart-container {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
     box-shadow: 0 2px 10px var(--shadow);
@@ -1367,7 +1392,7 @@ select.form-control {
 }
 
 .auth-card {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-xl);
     box-shadow: 0 8px 40px var(--shadow-md);
     padding: var(--space-2xl) var(--space-2xl);
@@ -1419,7 +1444,7 @@ select.form-control {
 }
 
 .toast {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-md);
     padding: 1rem 1.5rem;
     box-shadow: 0 8px 30px var(--shadow-lg);
@@ -1485,7 +1510,7 @@ select.form-control {
 }
 
 .modal-content {
-    background: white;
+    background: var(--bg-white);
     border-radius: var(--radius-xl);
     max-width: 600px;
     width: 100%;
@@ -1564,13 +1589,13 @@ select.form-control {
     font-weight: 500;
     border: 2px solid var(--border);
     color: var(--text-secondary);
-    background: white;
+    background: var(--bg-white);
     cursor: pointer;
     transition: var(--transition-fast);
 }
 
 .filter-tab:hover { border-color: var(--primary); color: var(--primary); }
-.filter-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+.filter-tab.active { background: var(--primary-solid); border-color: var(--primary); color: white; }
 
 /* ============================================
    Success State
