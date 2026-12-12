@@ -72,10 +72,6 @@ import { environment } from '../../../../environments/environment';
             <a routerLink="/register">{{ 'auth.signup' | translate }}</a>
           </p>
         </div>
-        <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-secondary);border-radius:var(--radius-md);font-size:0.82rem;color:var(--text-secondary);">
-          <strong>Demo Admin:</strong> admin@hotelbrilant.com / admin123<br>
-          <strong>Demo User:</strong> guest@example.com / guest123
-        </div>
       </div>
     </div>
   `,

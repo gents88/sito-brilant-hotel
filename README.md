@@ -83,10 +83,17 @@ Hotel Brilant è una SPA (Single Page Application) production-ready con:
 
 ---
 
-## 🔑 Credenziali Demo
+## 🔑 Utente admin
 
-| Ruolo | Email | Password |
-|-------|-------|----------|
+Non ci sono credenziali predefinite. Crea l'admin con lo script di seed:
+
+```bash
+ADMIN_EMAIL=tua@email.it ADMIN_PASSWORD='una-password-lunga' node hotel-backend/scripts/seed.js
+```
+
+Senza `ADMIN_PASSWORD` ne viene generata una casuale e stampata una sola volta.
+
+-------|-------|----------|
 | **Admin** | admin@hotelbrilant.com | admin123 |
 | **User** | guest@example.com | guest123 |
 

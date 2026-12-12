@@ -22,10 +22,14 @@ function resolveUri() {
   return 'mongodb://localhost:27017/hotel-brilant';
 }
 
+// Le credenziali dell'admin NON sono scritte nel codice: si passano con
+// ADMIN_EMAIL e ADMIN_PASSWORD. Senza password ne viene generata una casuale
+// e stampata una sola volta a fine script.
+const GENERATED_PASSWORD = !process.env.ADMIN_PASSWORD;
 const ADMIN = {
   name: 'Admin',
-  email: 'admin@hotelbrilant.com',
-  password: 'admin123',
+  email: process.env.ADMIN_EMAIL || 'admin@hotelbrilant.com',
+  password: process.env.ADMIN_PASSWORD || require('crypto').randomBytes(12).toString('base64url'),
 };
 
 const unsplash = (id) =>
@@ -240,7 +244,8 @@ async function main() {
     },
     { upsert: true },
   );
-  console.log(`✓ Admin: ${ADMIN.email} / ${ADMIN.password}`);
+  console.log(`✓ Admin: ${ADMIN.email}`);
+  if (GENERATED_PASSWORD) console.log(`  Password generata (salvala ora, non verrà più mostrata): ${ADMIN.password}`);
 
   for (const room of ROOMS) {
     await db.collection('rooms').updateOne(
