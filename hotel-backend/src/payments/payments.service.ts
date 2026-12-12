@@ -61,14 +61,16 @@ export class PaymentsService {
   // ─── IBAN ─────────────────────────────────────────────────────────────────
 
   getIbanDetails() {
+    const iban = this.configService.get<string>('BANK_IBAN');
+    if (!iban) {
+      // Mai mostrare ai clienti un IBAN di esempio: se non è configurato, il bonifico non è disponibile.
+      throw new ServiceUnavailableException('Bank transfer is not configured');
+    }
     return {
-      bankName:
-        this.configService.get<string>('BANK_NAME') || 'Hotel Brilant Bank',
-      iban:
-        this.configService.get<string>('BANK_IBAN') ||
-        'AL47 2121 1009 0000 0002 3569 8741',
-      swift: this.configService.get<string>('BANK_SWIFT') || 'NBAABBBH',
-      accountHolder: 'Hotel Brilant SH.P.K.',
+      bankName: this.configService.get<string>('BANK_NAME') || '',
+      iban,
+      swift: this.configService.get<string>('BANK_SWIFT') || '',
+      accountHolder: this.configService.get<string>('BANK_ACCOUNT_HOLDER') || '',
       instructions:
         'Please use your Booking ID as the payment reference. Transfer must be completed within 48 hours to hold the reservation.',
     };
