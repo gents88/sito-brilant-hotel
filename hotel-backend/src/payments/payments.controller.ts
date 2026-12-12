@@ -12,6 +12,7 @@ import {
   Req,
   Headers,
 } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { Response } from 'express';
 import { PaymentsService } from './payments.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -63,6 +64,7 @@ export class PaymentsController {
    * NestJS app must be created with { rawBody: true }.
    */
   @Post('stripe/webhook')
+  @SkipThrottle() // le chiamate arrivano da Stripe e sono già autenticate dalla firma
   async stripeWebhook(
     @Req() req: any,
     @Headers('stripe-signature') signature: string,

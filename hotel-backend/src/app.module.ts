@@ -1,5 +1,7 @@
 import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { MongooseModule } from '@nestjs/mongoose';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
@@ -55,6 +57,8 @@ async function getMongoUri(): Promise<string> {
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    // Limite generale: 100 richieste al minuto per IP. Login, registrazione e chat AI sono più stretti.
+    ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 100 }]),
     MongooseModule.forRootAsync({
       useFactory: async () => ({
         uri: await getMongoUri(),
@@ -71,6 +75,7 @@ async function getMongoUri(): Promise<string> {
     UploadModule,
     PaymentsModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

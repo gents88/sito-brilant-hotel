@@ -2,10 +2,19 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import helmet from 'helmet';
 
 async function bootstrap() {
   // rawBody: true is required for Stripe webhook signature verification
   const app = await NestFactory.create(AppModule, { rawBody: true });
+
+  // Intestazioni di sicurezza (HSTS, no-sniff, frame-ancestors, ecc.)
+  app.use(helmet());
+  // Dietro un reverse proxy (es. Plesk, nginx) serve per leggere l'IP vero dei client
+  // e far funzionare i limiti di richieste: imposta TRUST_PROXY=true nel .env.
+  if (process.env.TRUST_PROXY === 'true') {
+    app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  }
 
   app.useGlobalPipes(
     new ValidationPipe({
