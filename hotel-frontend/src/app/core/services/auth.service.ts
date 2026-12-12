@@ -45,6 +45,11 @@ export class AuthService {
     this._user.set(user);
   }
 
+  /** Scambia il codice monouso del login social con il token (il token non passa dall'URL) */
+  exchangeLoginCode(code: string) {
+    return this.http.post<{ token: string }>(`${environment.apiUrl}/auth/exchange`, { code });
+  }
+
   /** Fetch the logged-in user profile (used after OAuth callback) */
   fetchProfile(token: string) {
     return this.http.get<User>(`${environment.apiUrl}/auth/me`, {

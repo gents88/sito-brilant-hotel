@@ -15,6 +15,7 @@ import { Response } from 'express';
 import { AuthService } from './auth.service';
 import { SignupDto } from './dto/signup.dto';
 import { LoginDto } from './dto/login.dto';
+import { ExchangeCodeDto } from './dto/exchange-code.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
@@ -34,6 +35,14 @@ export class AuthController {
     return this.authService.login(dto);
   }
 
+  /** Scambia il codice monouso ricevuto dopo il login social con il token. */
+  @Post('exchange')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  exchange(@Body() dto: ExchangeCodeDto) {
+    return this.authService.consumeLoginCode(dto.code);
+  }
+
   @Get('me')
   @UseGuards(JwtAuthGuard)
   getProfile(@Request() req) {
@@ -51,9 +60,9 @@ export class AuthController {
   @Get('google/callback')
   @UseGuards(AuthGuard('google'))
   googleCallback(@Request() req, @Res() res: Response) {
-    const token = this.authService.generateToken(req.user);
+    const code = this.authService.createLoginCode(this.authService.generateToken(req.user));
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:4200';
-    res.redirect(`${frontendUrl}/auth/callback?token=${token}`);
+    res.redirect(`${frontendUrl}/auth/callback?code=${code}`);
   }
 
   // ─── Facebook OAuth ──────────────────────────────────────────────────────
@@ -67,9 +76,9 @@ export class AuthController {
   @Get('facebook/callback')
   @UseGuards(AuthGuard('facebook'))
   facebookCallback(@Request() req, @Res() res: Response) {
-    const token = this.authService.generateToken(req.user);
+    const code = this.authService.createLoginCode(this.authService.generateToken(req.user));
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:4200';
-    res.redirect(`${frontendUrl}/auth/callback?token=${token}`);
+    res.redirect(`${frontendUrl}/auth/callback?code=${code}`);
   }
 }
 

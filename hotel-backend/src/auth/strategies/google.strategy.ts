@@ -32,6 +32,8 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       email: profile.emails[0].value,
       name: profile.displayName,
       avatar: profile.photos?.[0]?.value,
+      // Google indica se l'email è verificata
+      emailVerified: [true, 'true'].includes(profile.emails[0].verified),
     });
     done(null, user);
   }

@@ -18,17 +18,24 @@ export class OAuthCallbackComponent implements OnInit {
   private auth   = inject(AuthService);
 
   ngOnInit() {
-    const token = this.route.snapshot.queryParamMap.get('token');
-    if (!token) {
+    const code = this.route.snapshot.queryParamMap.get('code');
+    if (!code) {
       this.router.navigate(['/login']);
       return;
     }
 
-    this.auth.fetchProfile(token).subscribe({
-      next: (user) => {
-        this.auth.loginWithToken(token, user);
-        this.router.navigate([user.role === 'admin' ? '/admin' : '/']);
-      },
+    // Togli subito il codice dall'indirizzo (cronologia del browser) e scambialo con il token.
+    this.router.navigate([], { replaceUrl: true, queryParams: {} });
+
+    this.auth.exchangeLoginCode(code).subscribe({
+      next: ({ token }) =>
+        this.auth.fetchProfile(token).subscribe({
+          next: (user) => {
+            this.auth.loginWithToken(token, user);
+            this.router.navigate([user.role === 'admin' ? '/admin' : '/']);
+          },
+          error: () => this.router.navigate(['/login']),
+        }),
       error: () => this.router.navigate(['/login']),
     });
   }

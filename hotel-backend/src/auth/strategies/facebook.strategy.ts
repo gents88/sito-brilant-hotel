@@ -35,6 +35,8 @@ export class FacebookStrategy extends PassportStrategy(Strategy, 'facebook') {
         `${profile.name?.givenName || ''} ${profile.name?.familyName || ''}`.trim() ||
         profile.id,
       avatar: profile.photos?.[0]?.value,
+      // Facebook non garantisce che l'email sia verificata: niente collegamento automatico
+      emailVerified: false,
     });
     done(null, user);
   }
