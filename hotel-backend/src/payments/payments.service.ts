@@ -1,6 +1,11 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { ConfigService } from '@nestjs/config';
 import Stripe from 'stripe';
 import axios from 'axios';
@@ -23,6 +28,33 @@ export class PaymentsService {
       configService.get<string>('PAYPAL_MODE') === 'live'
         ? 'https://api-m.paypal.com'
         : 'https://api-m.sandbox.paypal.com';
+  }
+
+  // ─── Controlli comuni ─────────────────────────────────────────────────────
+
+  /**
+   * Restituisce la prenotazione solo se appartiene all'utente loggato
+   * (un admin può operare su tutte). Evita che un utente paghi o confermi
+   * pagamenti su prenotazioni altrui.
+   */
+  private async getOwnedBooking(
+    bookingId: string,
+    user: { _id: any; role?: string },
+  ): Promise<BookingDocument> {
+    if (!Types.ObjectId.isValid(bookingId)) {
+      throw new BadRequestException('Invalid booking id');
+    }
+    const booking = await this.bookingModel.findById(bookingId);
+    if (!booking) throw new NotFoundException('Booking not found');
+    const isOwner = booking.userId?.toString() === user._id.toString();
+    if (!isOwner && user.role !== 'admin') {
+      throw new ForbiddenException('You cannot pay for this booking');
+    }
+    return booking;
+  }
+
+  private toCents(amount: number): number {
+    return Math.round(amount * 100);
   }
 
   // ─── IBAN ─────────────────────────────────────────────────────────────────
@@ -58,15 +90,17 @@ export class PaymentsService {
 
   // ─── Stripe (Card) ────────────────────────────────────────────────────────
 
-  async createCardPaymentIntent(bookingId: string) {
+  async createCardPaymentIntent(bookingId: string, user: { _id: any; role?: string }) {
     if (!this.stripe) {
       throw new BadRequestException('Card payments are not configured. Please contact the hotel.');
     }
-    const booking = await this.bookingModel.findById(bookingId);
-    if (!booking) throw new NotFoundException('Booking not found');
+    const booking = await this.getOwnedBooking(bookingId, user);
+    if (booking.paymentStatus === 'paid') {
+      throw new BadRequestException('Booking already paid');
+    }
 
     const paymentIntent = await this.stripe.paymentIntents.create({
-      amount: Math.round(booking.totalPrice * 100), // in cents
+      amount: this.toCents(booking.totalPrice), // in cents
       currency: 'eur',
       metadata: { bookingId },
     });
@@ -79,17 +113,41 @@ export class PaymentsService {
     return { clientSecret: paymentIntent.client_secret };
   }
 
-  async confirmCardPayment(bookingId: string, paymentIntentId: string) {
+  async confirmCardPayment(
+    bookingId: string,
+    paymentIntentId: string,
+    user: { _id: any; role?: string },
+  ) {
     if (!this.stripe) {
       throw new BadRequestException('Card payments are not configured.');
     }
+    const booking = await this.getOwnedBooking(bookingId, user);
+    if (booking.paymentStatus === 'paid') {
+      return { success: true, alreadyPaid: true };
+    }
+    if (typeof paymentIntentId !== 'string' || !paymentIntentId.startsWith('pi_')) {
+      throw new BadRequestException('Invalid payment intent');
+    }
+
     const intent = await this.stripe.paymentIntents.retrieve(paymentIntentId);
+
+    // L'intent deve essere quello creato per QUESTA prenotazione e per l'importo giusto.
+    if (intent.metadata?.bookingId !== bookingId) {
+      throw new BadRequestException('Payment does not belong to this booking');
+    }
+    if (intent.amount !== this.toCents(booking.totalPrice) || intent.currency !== 'eur') {
+      throw new BadRequestException('Payment amount does not match the booking');
+    }
+
     if (intent.status === 'succeeded') {
-      await this.bookingModel.findByIdAndUpdate(bookingId, {
-        paymentStatus: 'paid',
-        'paymentDetails.stripePaymentIntentId': paymentIntentId,
-        'paymentDetails.confirmedAt': new Date().toISOString(),
-      });
+      await this.bookingModel.updateOne(
+        { _id: bookingId, paymentStatus: { $ne: 'paid' } },
+        {
+          paymentStatus: 'paid',
+          'paymentDetails.stripePaymentIntentId': paymentIntentId,
+          'paymentDetails.confirmedAt': new Date().toISOString(),
+        },
+      );
       return { success: true };
     }
     return { success: false, status: intent.status };
@@ -110,19 +168,34 @@ export class PaymentsService {
     if (event.type === 'payment_intent.succeeded') {
       const intent = event.data.object as Stripe.PaymentIntent;
       const bookingId = intent.metadata?.bookingId;
-      if (bookingId) {
-        await this.bookingModel.findByIdAndUpdate(bookingId, {
-          paymentStatus: 'paid',
-          'paymentDetails.stripePaymentIntentId': intent.id,
-        });
+      if (bookingId && Types.ObjectId.isValid(bookingId)) {
+        const booking = await this.bookingModel.findById(bookingId);
+        // Segna come pagata solo se l'importo versato coincide con quello della prenotazione.
+        if (
+          booking &&
+          booking.paymentStatus !== 'paid' &&
+          intent.amount_received === this.toCents(booking.totalPrice)
+        ) {
+          await this.bookingModel.updateOne(
+            { _id: bookingId, paymentStatus: { $ne: 'paid' } },
+            {
+              paymentStatus: 'paid',
+              'paymentDetails.stripePaymentIntentId': intent.id,
+            },
+          );
+        }
       }
     }
 
     if (event.type === 'payment_intent.payment_failed') {
       const intent = event.data.object as Stripe.PaymentIntent;
       const bookingId = intent.metadata?.bookingId;
-      if (bookingId) {
-        await this.bookingModel.findByIdAndUpdate(bookingId, { paymentStatus: 'failed' });
+      if (bookingId && Types.ObjectId.isValid(bookingId)) {
+        // Non declassare una prenotazione già pagata.
+        await this.bookingModel.updateOne(
+          { _id: bookingId, paymentStatus: { $ne: 'paid' } },
+          { paymentStatus: 'failed' },
+        );
       }
     }
   }
@@ -149,9 +222,15 @@ export class PaymentsService {
     return data.access_token;
   }
 
-  async createPayPalOrder(bookingId: string, frontendUrl: string) {
-    const booking = await this.bookingModel.findById(bookingId);
-    if (!booking) throw new NotFoundException('Booking not found');
+  async createPayPalOrder(
+    bookingId: string,
+    frontendUrl: string,
+    user: { _id: any; role?: string },
+  ) {
+    const booking = await this.getOwnedBooking(bookingId, user);
+    if (booking.paymentStatus === 'paid') {
+      throw new BadRequestException('Booking already paid');
+    }
 
     const token = await this.getPayPalAccessToken();
     const { data } = await axios.post(
@@ -192,7 +271,20 @@ export class PaymentsService {
     return { orderId: data.id, approvalUrl };
   }
 
-  async capturePayPalOrder(bookingId: string, orderId: string) {
+  async capturePayPalOrder(
+    bookingId: string,
+    orderId: string,
+    user: { _id: any; role?: string },
+  ) {
+    const booking = await this.getOwnedBooking(bookingId, user);
+    if (booking.paymentStatus === 'paid') {
+      return { success: true, status: 'COMPLETED', alreadyPaid: true };
+    }
+    // L'ordine deve essere proprio quello creato dal server per questa prenotazione.
+    if (!orderId || booking.paymentDetails?.paypalOrderId !== orderId) {
+      throw new BadRequestException('Order does not belong to this booking');
+    }
+
     const token = await this.getPayPalAccessToken();
     const { data } = await axios.post(
       `${this.paypalBase}/v2/checkout/orders/${orderId}/capture`,
@@ -206,14 +298,25 @@ export class PaymentsService {
     );
 
     if (data.status === 'COMPLETED') {
-      const captureId =
-        data.purchase_units?.[0]?.payments?.captures?.[0]?.id ?? null;
-      await this.bookingModel.findByIdAndUpdate(bookingId, {
-        paymentStatus: 'paid',
-        'paymentDetails.paypalOrderId': orderId,
-        'paymentDetails.paypalCaptureId': captureId,
-        'paymentDetails.confirmedAt': new Date().toISOString(),
-      });
+      const unit = data.purchase_units?.[0];
+      const capture = unit?.payments?.captures?.[0];
+      // L'importo incassato deve coincidere con quello della prenotazione.
+      if (
+        unit?.custom_id !== bookingId ||
+        capture?.amount?.currency_code !== 'EUR' ||
+        Number(capture?.amount?.value) !== Number(booking.totalPrice.toFixed(2))
+      ) {
+        throw new BadRequestException('Captured payment does not match the booking');
+      }
+      await this.bookingModel.updateOne(
+        { _id: bookingId, paymentStatus: { $ne: 'paid' } },
+        {
+          paymentStatus: 'paid',
+          'paymentDetails.paypalOrderId': orderId,
+          'paymentDetails.paypalCaptureId': capture?.id ?? null,
+          'paymentDetails.confirmedAt': new Date().toISOString(),
+        },
+      );
       return { success: true, status: data.status };
     }
 

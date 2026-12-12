@@ -44,8 +44,8 @@ export class PaymentsController {
 
   @Post('card/create-intent')
   @UseGuards(JwtAuthGuard)
-  createCardIntent(@Body('bookingId') bookingId: string) {
-    return this.paymentsService.createCardPaymentIntent(bookingId);
+  createCardIntent(@Body('bookingId') bookingId: string, @Request() req) {
+    return this.paymentsService.createCardPaymentIntent(bookingId, req.user);
   }
 
   @Post('card/confirm')
@@ -53,8 +53,9 @@ export class PaymentsController {
   confirmCard(
     @Body('bookingId') bookingId: string,
     @Body('paymentIntentId') paymentIntentId: string,
+    @Request() req,
   ) {
-    return this.paymentsService.confirmCardPayment(bookingId, paymentIntentId);
+    return this.paymentsService.confirmCardPayment(bookingId, paymentIntentId, req.user);
   }
 
   /**
@@ -74,10 +75,10 @@ export class PaymentsController {
 
   @Post('paypal/create')
   @UseGuards(JwtAuthGuard)
-  createPaypalOrder(@Body('bookingId') bookingId: string) {
+  createPaypalOrder(@Body('bookingId') bookingId: string, @Request() req) {
     const frontendUrl =
       this.configService.get<string>('FRONTEND_URL') || 'http://localhost:4200';
-    return this.paymentsService.createPayPalOrder(bookingId, frontendUrl);
+    return this.paymentsService.createPayPalOrder(bookingId, frontendUrl, req.user);
   }
 
   @Post('paypal/capture')
@@ -85,8 +86,9 @@ export class PaymentsController {
   capturePaypal(
     @Body('bookingId') bookingId: string,
     @Body('orderId') orderId: string,
+    @Request() req,
   ) {
-    return this.paymentsService.capturePayPalOrder(bookingId, orderId);
+    return this.paymentsService.capturePayPalOrder(bookingId, orderId, req.user);
   }
 
   // ─── Admin ─────────────────────────────────────────────────────────────────
