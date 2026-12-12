@@ -303,5 +303,8 @@
     "yes": "Po",
     "no": "Jo",
     "required": "Fushë e detyrueshme"
+  },
+  "form": {
+    "passwordMin": "Fjalëkalimi duhet të ketë të paktën 8 karaktere"
   }
 }

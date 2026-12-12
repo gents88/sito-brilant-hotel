@@ -13,6 +13,7 @@ import {
   Headers,
 } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
+import { PaymentStatusQueryDto } from '../common/dto/admin-input.dto';
 import { Response } from 'express';
 import { PaymentsService } from './payments.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -98,7 +99,7 @@ export class PaymentsController {
   @Get('admin/list')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
-  listByStatus(@Query('status') status: string) {
-    return this.paymentsService.findByPaymentStatus(status);
+  listByStatus(@Query() query: PaymentStatusQueryDto) {
+    return this.paymentsService.findByPaymentStatus(query.status);
   }
 }

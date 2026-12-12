@@ -13,6 +13,7 @@ import { CreateBookingDto } from './dto/create-booking.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles, Role } from '../common/decorators/roles.decorator';
+import { UpdateStatusDto, AdminResponseDto, AdminNotesDto } from '../common/dto/admin-input.dto';
 
 @Controller('bookings')
 @UseGuards(JwtAuthGuard)
@@ -42,21 +43,21 @@ export class BookingsController {
   @Patch(':id/status')
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
-  updateStatus(@Param('id') id: string, @Body('status') status: string) {
-    return this.bookingsService.updateStatus(id, status);
+  updateStatus(@Param('id') id: string, @Body() dto: UpdateStatusDto) {
+    return this.bookingsService.updateStatus(id, dto.status);
   }
 
   @Patch(':id/respond')
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
-  respond(@Param('id') id: string, @Body('adminResponse') adminResponse: string) {
-    return this.bookingsService.respond(id, adminResponse);
+  respond(@Param('id') id: string, @Body() dto: AdminResponseDto) {
+    return this.bookingsService.respond(id, dto.adminResponse);
   }
 
   @Patch(':id/notes')
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
-  updateNotes(@Param('id') id: string, @Body('adminNotes') adminNotes: string) {
-    return this.bookingsService.updateNotes(id, adminNotes);
+  updateNotes(@Param('id') id: string, @Body() dto: AdminNotesDto) {
+    return this.bookingsService.updateNotes(id, dto.adminNotes);
   }
 }

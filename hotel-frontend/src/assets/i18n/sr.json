@@ -242,5 +242,8 @@
     "edit": "Uredi",
     "back": "Nazad",
     "noResults": "Nema rezultata"
+  },
+  "form": {
+    "passwordMin": "Lozinka mora imati najmanje 8 znakova"
   }
 }

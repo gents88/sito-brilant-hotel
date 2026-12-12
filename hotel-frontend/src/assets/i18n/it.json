@@ -303,5 +303,8 @@
     "yes": "Sì",
     "no": "No",
     "required": "Campo obbligatorio"
+  },
+  "form": {
+    "passwordMin": "La password deve avere almeno 8 caratteri"
   }
 }

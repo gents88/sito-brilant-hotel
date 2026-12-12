@@ -242,5 +242,8 @@
     "edit": "Edytuj",
     "back": "Powrót",
     "noResults": "Brak wyników"
+  },
+  "form": {
+    "passwordMin": "Hasło musi mieć co najmniej 8 znaków"
   }
 }

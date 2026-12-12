@@ -89,7 +89,7 @@ export class RegisterComponent {
       name:            ['', Validators.required],
       email:           ['', [Validators.required, Validators.email]],
       phone:           [''],
-      password:        ['', [Validators.required, Validators.minLength(6)]],
+      password:        ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required],
     },
     {
