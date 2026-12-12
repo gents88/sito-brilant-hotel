@@ -6,7 +6,6 @@ import { RestaurantService } from '../../../core/services/restaurant.service';
 import { RoomsService } from '../../../core/services/rooms.service';
 import { Booking, Reservation, Room } from '../../../shared/models/models';
 
-declare const Chart: any;
 
 @Component({
   selector: 'app-admin-analytics',
@@ -144,8 +143,9 @@ export class AdminAnalyticsComponent implements OnInit, AfterViewInit {
     return '';
   }
 
-  private renderCharts(bookings: Booking[], rooms: Room[]) {
-    if (typeof Chart === 'undefined') return;
+  private async renderCharts(bookings: Booking[], rooms: Room[]) {
+    // Chart.js si carica solo qui (area admin), non su tutte le pagine del sito.
+    const { default: Chart } = await import('chart.js/auto');
 
     const statusCounts = { pending: 0, confirmed: 0, cancelled: 0 };
     bookings.forEach(b => { if ((statusCounts as any)[b.status] !== undefined) (statusCounts as any)[b.status]++; });
