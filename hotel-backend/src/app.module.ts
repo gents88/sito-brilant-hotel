@@ -31,9 +31,17 @@ async function startInMemoryMongo(): Promise<string> {
   return memoryServer.getUri();
 }
 
+/** In produzione il DB in memoria è vietato (i dati si perderebbero al riavvio), salvo ALLOW_IN_MEMORY_DB=true. */
+function inMemoryAllowed(): boolean {
+  return process.env.NODE_ENV !== 'production' || process.env.ALLOW_IN_MEMORY_DB === 'true';
+}
+
 async function getMongoUri(): Promise<string> {
   const configuredUri = process.env.MONGODB_URI;
   if (!configuredUri) {
+    if (!inMemoryAllowed()) {
+      throw new Error('MONGODB_URI non impostato: in produzione il database è obbligatorio.');
+    }
     return startInMemoryMongo();
   }
 
@@ -43,13 +51,15 @@ async function getMongoUri(): Promise<string> {
       connectTimeoutMS: 2000,
     }).asPromise();
     await connection.close();
-    console.log(`Connected to MongoDB at ${configuredUri}`);
+    console.log('Connected to MongoDB');
     return configuredUri;
   } catch (error) {
-    console.warn(
-      `Unable to connect to configured MongoDB URI (${configuredUri}). Falling back to in-memory MongoDB.`,
-      error instanceof Error ? error.message : error,
-    );
+    // Non stampare mai l'URI: contiene le credenziali.
+    const reason = error instanceof Error ? error.message : String(error);
+    if (!inMemoryAllowed()) {
+      throw new Error(`Connessione a MongoDB non riuscita: ${reason}`);
+    }
+    console.warn(`Connessione a MongoDB non riuscita (${reason}). Uso MongoDB in memoria (solo sviluppo).`);
     return startInMemoryMongo();
   }
 }
