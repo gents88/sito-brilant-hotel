@@ -5,8 +5,8 @@ import { adminGuard } from './core/guards/admin.guard';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Hotel e ristorante a Scutari',
-    data: { description: 'Hotel Brilant a Scutari, Albania: camere, ristorante e prenotazioni online.' },
+    title: 'Hotel e ristorante',
+    data: { description: 'Hotel Brilant, Albania: camere, ristorante e prenotazioni online.' },
     loadComponent: () =>
       import('./pages/home/home.component').then((m) => m.HomeComponent),
   },

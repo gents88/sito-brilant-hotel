@@ -245,5 +245,18 @@
   },
   "form": {
     "passwordMin": "Das Passwort muss mindestens 8 Zeichen lang sein"
+  },
+  "footer": {
+    "about": "Über uns",
+    "aboutText": "Das Hotel Brilant bietet ein einzigartiges Gasterlebnis und verbindet traditionelle Eleganz mit modernem Komfort im Herzen der Stadt.",
+    "quickLinks": "Schnelllinks",
+    "contact": "Kontakt",
+    "address": "Bulevar Gjergj Fishta, Shengjin, Albania",
+    "phone": "+39 06 1234567",
+    "email": "info@hotelbrilant.com",
+    "social": "Folgen Sie uns",
+    "rights": "Alle Rechte vorbehalten.",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Allgemeine Geschäftsbedingungen"
   }
 }
