@@ -91,8 +91,8 @@ import { Room } from '../../shared/models/models';
             @for (room of rooms(); track room._id) {
               <div class="room-card" style="cursor:pointer" [routerLink]="['/hotel', room._id]">
                 <div class="room-card-img">
-                  <img [src]="room.images?.[0] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800'"
-                       [alt]="room.name" loading="lazy">
+                  <img [src]="room.images[0] || '/assets/img/placeholder.svg'"
+                       [alt]="room.name" width="800" height="600" loading="lazy" decoding="async">
                   <div class="room-card-badge">{{ room.type | titlecase }}</div>
                 </div>
                 <div class="room-card-body">
@@ -145,16 +145,16 @@ import { Room } from '../../shared/models/models';
           </div>
           <div class="gallery-grid" style="grid-template-columns:1fr 1fr">
             <div class="gallery-item" style="height:180px">
-              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="Restaurant" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="Restaurant" width="400" height="180" loading="lazy" decoding="async">
             </div>
             <div class="gallery-item" style="height:180px">
-              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Food" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Food" width="400" height="180" loading="lazy" decoding="async">
             </div>
             <div class="gallery-item" style="height:180px">
-              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400" alt="Interior" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400" alt="Interior" width="400" height="180" loading="lazy" decoding="async">
             </div>
             <div class="gallery-item" style="height:180px">
-              <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400" alt="Wine" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400" alt="Wine" width="400" height="180" loading="lazy" decoding="async">
             </div>
           </div>
         </div>

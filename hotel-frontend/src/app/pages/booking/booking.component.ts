@@ -77,8 +77,8 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
               @for (room of rooms(); track room._id) {
                 <div class="booking-room-option" [class.selected]="selectedRoomId() === room._id"
                      (click)="selectedRoomId.set(room._id)">
-                  <img [src]="room.images?.[0] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=300'"
-                       [alt]="room.name" style="width:120px;height:90px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
+                  <img [src]="room.images[0] || '/assets/img/placeholder.svg'"
+                       [alt]="room.name" width="120" height="90" loading="lazy" decoding="async" style="width:120px;height:90px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
                   <div style="flex:1;padding:0 1rem;">
                     <h4 style="margin-bottom:0.3rem;">{{ room.name }}</h4>
                     <div style="display:flex;gap:1rem;color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.3rem;">
@@ -303,7 +303,7 @@ import { Room, IbanDetails, PaymentMethod, Booking } from '../../shared/models/m
                   {{ 'booking.room' | translate }}
                 </h4>
                 <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;">
-                  <img [src]="selectedRoom()?.images?.[0] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=200'"
+                  <img [src]="selectedRoom()?.images?.[0] || '/assets/img/placeholder.svg'" alt="" width="100" height="70" decoding="async"
                        style="width:100px;height:70px;object-fit:cover;border-radius:var(--radius-md);">
                   <div>
                     <h4>{{ selectedRoom()?.name }}</h4>

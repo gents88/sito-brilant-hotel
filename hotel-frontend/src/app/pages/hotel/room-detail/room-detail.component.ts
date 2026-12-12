@@ -31,8 +31,8 @@ import { Room } from '../../../shared/models/models';
             <!-- Left: Images + Description -->
             <div>
               <div style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem">
-                <img [src]="room()!.images?.[activeImg()] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800'"
-                     [alt]="room()!.name"
+                <img [src]="room()!.images[activeImg()] || '/assets/img/placeholder.svg'"
+                     [alt]="room()!.name" width="800" height="400" decoding="async"
                      style="width:100%;height:400px;object-fit:cover">
               </div>
 
@@ -42,7 +42,7 @@ import { Room } from '../../../shared/models/models';
                     <div style="flex:0 0 100px;border-radius:var(--radius-md);overflow:hidden;cursor:pointer"
                          [style.border]="activeImg() === $index ? '3px solid var(--accent)' : '3px solid transparent'"
                          (click)="activeImg.set($index)">
-                      <img [src]="img" alt="" style="width:100%;height:70px;object-fit:cover">
+                      <img [src]="img" alt="" width="120" height="70" loading="lazy" decoding="async" style="width:100%;height:70px;object-fit:cover">
                     </div>
                   }
                 </div>

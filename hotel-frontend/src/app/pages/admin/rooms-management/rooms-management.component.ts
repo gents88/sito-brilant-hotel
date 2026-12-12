@@ -39,8 +39,8 @@ import { Room } from '../../../shared/models/models';
                 <tr [style.opacity]="r.isActive === false ? '0.55' : '1'">
                   <td>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
-                      @if (r.images?.[0]) {
-                        <img [src]="r.images[0]" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+                      @if (r.images[0]) {
+                        <img [src]="r.images[0]" alt="" width="40" height="40" loading="lazy" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
                       }
                       <strong>{{ r.name }}</strong>
                     </div>
@@ -126,7 +126,7 @@ import { Room } from '../../../shared/models/models';
                 <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
                   @for (img of currentImages(); track img; let i = $index) {
                     <div style="position:relative;">
-                      <img [src]="img" alt="Room image" style="width:80px;height:60px;object-fit:cover;border-radius:4px;border:1px solid var(--border);">
+                      <img [src]="img" alt="Room image" width="80" height="60" loading="lazy" style="width:80px;height:60px;object-fit:cover;border-radius:4px;border:1px solid var(--border);">
                       <button type="button" (click)="removeImage(i)"
                               style="position:absolute;top:-6px;right:-6px;background:var(--danger,#dc3545);color:white;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
                         &times;

@@ -40,8 +40,8 @@ import { Room } from '../../shared/models/models';
             @for (room of filtered(); track room._id) {
               <div class="room-card" style="cursor:pointer" [routerLink]="['/hotel', room._id]">
                 <div class="room-card-img">
-                  <img [src]="room.images?.[0] || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800'"
-                       [alt]="room.name" loading="lazy">
+                  <img [src]="room.images[0] || '/assets/img/placeholder.svg'"
+                       [alt]="room.name" width="800" height="600" loading="lazy" decoding="async">
                   <div class="room-card-badge">{{ room.type | titlecase }}</div>
                 </div>
                 <div class="room-card-body">

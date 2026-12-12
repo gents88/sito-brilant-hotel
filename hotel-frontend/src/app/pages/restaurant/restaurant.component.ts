@@ -46,8 +46,8 @@ import { DecimalPipe } from '@angular/common';
             @for (item of filteredMenu(); track item._id) {
               <div class="menu-card">
                 <div class="menu-card-img">
-                  <img [src]="item.image || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'"
-                       [alt]="item.name" loading="lazy">
+                  <img [src]="item.image || '/assets/img/placeholder.svg'"
+                       [alt]="item.name" width="400" height="300" loading="lazy" decoding="async">
                 </div>
                 <div class="menu-card-body">
                   @if (item.isAvailable) {
@@ -72,12 +72,12 @@ import { DecimalPipe } from '@angular/common';
           <div class="section-divider"></div>
         </div>
         <div class="gallery-grid">
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Restaurant" loading="lazy"></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Interior" loading="lazy"></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Food" loading="lazy"></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Bar" loading="lazy"></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600" alt="Dish" loading="lazy"></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600" alt="Wine" loading="lazy"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Restaurant" width="600" height="400" loading="lazy" decoding="async"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Interior" width="600" height="400" loading="lazy" decoding="async"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Food" width="600" height="400" loading="lazy" decoding="async"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Bar" width="600" height="400" loading="lazy" decoding="async"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600" alt="Dish" width="600" height="400" loading="lazy" decoding="async"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600" alt="Wine" width="600" height="400" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </section>

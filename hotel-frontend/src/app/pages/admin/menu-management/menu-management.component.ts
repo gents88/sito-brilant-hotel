@@ -40,7 +40,7 @@ import { MenuItem } from '../../../shared/models/models';
                   <td>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                       @if (item.image) {
-                        <img [src]="item.image" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+                        <img [src]="item.image" alt="" width="40" height="40" loading="lazy" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
                       }
                       <div>
                         <strong>{{ item.name }}</strong><br>
@@ -130,7 +130,7 @@ import { MenuItem } from '../../../shared/models/models';
               <label class="form-label">Image</label>
               @if (currentImage()) {
                 <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
-                  <img [src]="currentImage()" alt="Menu item" style="width:64px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--border);">
+                  <img [src]="currentImage()" alt="Menu item" width="64" height="48" style="width:64px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--border);">
                   <button type="button" class="btn btn-sm btn-outline" (click)="currentImage.set('')">Remove</button>
                 </div>
               }
