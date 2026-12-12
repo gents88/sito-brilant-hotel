@@ -3,6 +3,7 @@ import {
   NotFoundException,
   BadRequestException,
   ForbiddenException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
@@ -154,9 +155,14 @@ export class PaymentsService {
   }
 
   async handleStripeWebhook(payload: Buffer, signature: string) {
-    if (!this.stripe) return;
+    if (!this.stripe) {
+      throw new ServiceUnavailableException('Stripe is not configured');
+    }
     const webhookSecret = this.configService.get<string>('STRIPE_WEBHOOK_SECRET');
-    if (!webhookSecret) return;
+    if (!webhookSecret) {
+      // Senza segreto non si può verificare la firma: meglio rifiutare che ignorare in silenzio.
+      throw new ServiceUnavailableException('Stripe webhook secret is not configured');
+    }
 
     let event: Stripe.Event;
     try {
