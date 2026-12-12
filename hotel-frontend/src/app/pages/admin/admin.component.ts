@@ -10,7 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
     <div class="admin-layout">
       <aside class="admin-sidebar">
         <div class="admin-sidebar-header">
-          <h3><i class="fas fa-gem"></i> Hotel Brilant</h3>
+          <h1><i class="fas fa-gem"></i> Hotel Brilant</h1>
           <p>{{ 'admin.welcome' | translate }}</p>
         </div>
         <a routerLink="dashboard" routerLinkActive="active" class="admin-nav-item">

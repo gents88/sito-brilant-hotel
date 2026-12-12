@@ -14,7 +14,7 @@ import { environment } from '../../../../environments/environment';
       <div class="auth-card">
         <div class="text-center" style="margin-bottom:1.5rem;">
           <i class="fas fa-gem" style="font-size:2rem;color:var(--accent);margin-bottom:0.5rem;display:block;"></i>
-          <h2>{{ 'auth.loginTitle' | translate }}</h2>
+          <h1>{{ 'auth.loginTitle' | translate }}</h1>
           <p class="auth-subtitle">{{ 'auth.loginSubtitle' | translate }}</p>
         </div>
 

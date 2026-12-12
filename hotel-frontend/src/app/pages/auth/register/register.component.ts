@@ -13,7 +13,7 @@ import { AuthService } from '../../../core/services/auth.service';
       <div class="auth-card">
         <div class="text-center" style="margin-bottom:1.5rem;">
           <i class="fas fa-gem" style="font-size:2rem;color:var(--accent);margin-bottom:0.5rem;display:block;"></i>
-          <h2>{{ 'auth.signupTitle' | translate }}</h2>
+          <h1>{{ 'auth.signupTitle' | translate }}</h1>
           <p class="auth-subtitle">{{ 'auth.signupSubtitle' | translate }}</p>
         </div>
         <form [formGroup]="form" (ngSubmit)="submit()">
